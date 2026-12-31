@@ -506,12 +506,13 @@
       }
     }
 
-    /* Thermal 58mm Print Area */
+    /* Thermal 58mm Print Area & Report Print Mode */
     #print-area-58 { display: none; }
     @media print {
-      body * { visibility: hidden !important; }
-      #print-area-58, #print-area-58 * { visibility: visible !important; }
-      #print-area-58 {
+      body.print-receipt * { visibility: hidden !important; }
+      body.print-receipt #print-area-58,
+      body.print-receipt #print-area-58 * { visibility: visible !important; }
+      body.print-receipt #print-area-58 {
         display: block !important;
         position: fixed;
         top: 0; left: 0;
@@ -522,9 +523,18 @@
         color: #000;
         background: #fff;
       }
-      .rc-center { text-align: center; }
-      .rc-line { border-top: 1px dashed #000; margin: 6px 0; }
-      .rc-row { display: flex; justify-content: space-between; margin: 2px 0; }
+      body.print-receipt .rc-center { text-align: center; }
+      body.print-receipt .rc-line { border-top: 1px dashed #000; margin: 6px 0; }
+      body.print-receipt .rc-row { display: flex; justify-content: space-between; margin: 2px 0; }
+
+      body:not(.print-receipt) .modern-bottom-nav,
+      body:not(.print-receipt) .fab-jual-float,
+      body:not(.print-receipt) .tx-action-btn,
+      body:not(.print-receipt) .btn-group,
+      body:not(.print-receipt) #filterRiwayatWrap,
+      body:not(.print-receipt) .sb-icon-btn { display: none !important; }
+      body:not(.print-receipt) { max-width: 100% !important; background: #fff !important; box-shadow: none !important; padding-bottom: 0 !important; }
+      body:not(.print-receipt) .transaction-item { break-inside: avoid; box-shadow: none !important; border: 1px solid #ddd !important; }
     }
   </style>
 </head>
@@ -719,11 +729,16 @@
   <div id="view-riwayat" class="app-view">
     <div class="p-3">
       <div class="clean-card mb-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
           <div class="fw-bold text-dark" style="font-size:14px;">Riwayat Transaksi</div>
-          <button class="btn btn-sm btn-outline-success py-1 px-2 fw-bold" style="font-size:11px;" onclick="window.print()">
-            <span class="material-symbols-rounded" style="font-size:15px;">print</span> Cetak
-          </button>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-outline-primary py-1 px-2 fw-bold" style="font-size:11px;" onclick="exportRiwayatCSV()">
+              <span class="material-symbols-rounded" style="font-size:15px;">download</span> CSV/Excel
+            </button>
+            <button class="btn btn-sm btn-outline-success py-1 px-2 fw-bold" style="font-size:11px;" onclick="cetakLaporanRiwayat()">
+              <span class="material-symbols-rounded" style="font-size:15px;">print</span> Cetak
+            </button>
+          </div>
         </div>
         <div class="btn-group w-100 mb-2" role="group">
           <button class="btn btn-sm btn-success fw-bold filter-tab-btn" data-filter="all" onclick="setFilterRiwayat('all')">Semua</button>
@@ -731,18 +746,30 @@
           <button class="btn btn-sm btn-outline-secondary fw-bold filter-tab-btn" data-filter="stok" onclick="setFilterRiwayat('stok')">Stok</button>
           <button class="btn btn-sm btn-outline-secondary fw-bold filter-tab-btn" data-filter="bon" onclick="setFilterRiwayat('bon')">Buku Bon</button>
         </div>
-        <div class="row g-2">
-          <div class="col-6">
-            <select id="filterLaci" class="form-select form-select-sm" onchange="renderRiwayat()">
-              <option value="all">Semua Laci Kas</option>
-              <option value="Kas Pupuk">Kas Pupuk</option>
-              <option value="Kas Modal">Kas Modal</option>
-              <option value="Kas Pengurus">Kas Pengurus</option>
-              <option value="Kas Poktan">Kas Poktan</option>
-            </select>
+        <div id="filterRiwayatWrap">
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <select id="filterLaci" class="form-select form-select-sm" onchange="renderRiwayat()">
+                <option value="all">Semua Laci Kas</option>
+                <option value="Kas Pupuk">Kas Pupuk</option>
+                <option value="Kas Modal">Kas Modal</option>
+                <option value="Kas Pengurus">Kas Pengurus</option>
+                <option value="Kas Poktan">Kas Poktan</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <input type="text" id="searchRiwayat" class="form-control form-control-sm" placeholder="Cari keterangan..." oninput="renderRiwayat()">
+            </div>
           </div>
-          <div class="col-6">
-            <input type="text" id="searchRiwayat" class="form-control form-control-sm" placeholder="Cari keterangan..." oninput="renderRiwayat()">
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="text-muted" style="font-size:9.5px;">Dari Tanggal</label>
+              <input type="date" id="filterTglDari" class="form-control form-control-sm" onchange="renderRiwayat()">
+            </div>
+            <div class="col-6">
+              <label class="text-muted" style="font-size:9.5px;">Sampai Tanggal</label>
+              <input type="date" id="filterTglSampai" class="form-control form-control-sm" onchange="renderRiwayat()">
+            </div>
           </div>
         </div>
       </div>
@@ -803,6 +830,17 @@
           </button>
           <div id="colAudit" class="collapse border-top">
             <div class="p-3 small" id="auditContent"></div>
+          </div>
+        </div>
+
+        <!-- 4. Rekap Piutang per Anggota -->
+        <div class="clean-card p-0 overflow-hidden">
+          <button class="accordion-btn-custom" data-bs-toggle="collapse" data-bs-target="#colPiutangAnggota">
+            <span><span class="material-symbols-rounded text-danger me-1" style="font-size:18px;">account_balance_wallet</span> Rekap Piutang Anggota</span>
+            <span class="material-symbols-rounded" style="font-size:18px;">expand_more</span>
+          </button>
+          <div id="colPiutangAnggota" class="collapse show border-top">
+            <div class="p-3 small" id="rekapPiutangContent"></div>
           </div>
         </div>
       </div>
@@ -1145,16 +1183,30 @@
         }
       });
 
+      let titipKuli = 0;
+      (STATE.stok || []).forEach(s => {
+        if (s.status === 'VOID' || s.jenis !== 'Keluar') return;
+        if (s.metode === 'Titip') titipKuli += Number(s.snapJual) || 0;
+      });
+
       let piutang = 0;
+      const piutangMap = {};
       (STATE.bon || []).forEach(b => {
         if (b.status === 'VOID') return;
-        if (b.jenis === 'Hutang') piutang += Number(b.nominal) || 0;
-        else if (b.jenis === 'Bayar') piutang -= Number(b.nominal) || 0;
+        const nama = (b.nama || 'Anggota').trim();
+        const nom = Number(b.nominal) || 0;
+        if (b.jenis === 'Hutang') {
+          piutang += nom;
+          piutangMap[nama] = (piutangMap[nama] || 0) + nom;
+        } else if (b.jenis === 'Bayar') {
+          piutang -= nom;
+          piutangMap[nama] = (piutangMap[nama] || 0) - nom;
+        }
       });
 
       const kasOperasional = saldo['Kas Pupuk'] + saldo['Kas Pengurus'] + saldo['Kas Poktan'];
       const totalKasFisik = kasOperasional + saldo['Kas Modal'];
-      return { saldo, kasOperasional, totalKasFisik, stok, piutang, belumBagi, targetSetoran, labaMT: hitungLabaPerMT() };
+      return { saldo, kasOperasional, totalKasFisik, stok, piutang, piutangMap, titipKuli, belumBagi, targetSetoran, labaMT: hitungLabaPerMT() };
     }
 
     function refreshAll() {
@@ -1215,17 +1267,34 @@
         `).join(''));
       }
 
-      // Audit Setoran
-      const selisih = c.targetSetoran - c.saldo['Kas Pupuk'] - c.piutang;
+      // Audit Setoran (sudah memperhitungkan Titip Kuli)
+      const selisih = c.targetSetoran - c.saldo['Kas Pupuk'] - c.piutang - c.titipKuli;
       $('#auditContent').html(`
         <div class="d-flex justify-content-between mb-1"><span>Target Penjualan:</span><strong class="tabular-nums">${rp(c.targetSetoran)}</strong></div>
         <div class="d-flex justify-content-between mb-1"><span>Piutang Anggota:</span><strong class="tabular-nums text-warning">${rp(c.piutang)}</strong></div>
+        <div class="d-flex justify-content-between mb-1"><span>Titip Kuli (Belum Setor):</span><strong class="tabular-nums text-primary">${rp(c.titipKuli)}</strong></div>
         <div class="d-flex justify-content-between mb-1"><span>Saldo Kas Pupuk:</span><strong class="tabular-nums text-success">${rp(c.saldo['Kas Pupuk'])}</strong></div>
         <div class="border-top pt-1 mt-1 d-flex justify-content-between fw-bold">
           <span>Selisih:</span>
           <span class="tabular-nums ${selisih > 0 ? 'text-danger' : 'text-success'}">${selisih > 0 ? rp(selisih) + ' (Kurang)' : 'Sesuai'}</span>
         </div>
       `);
+
+      // Rekap Piutang per Nama Anggota
+      const piutangAktif = Object.entries(c.piutangMap || {}).filter(([, v]) => v > 0);
+      if (piutangAktif.length === 0) {
+        $('#rekapPiutangContent').html('<div class="text-muted text-center py-2">Tidak ada piutang aktif.</div>');
+      } else {
+        $('#rekapPiutangContent').html(piutangAktif.map(([nama, sisa]) => `
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div>
+              <div class="fw-bold text-dark" style="font-size:12.5px;">${nama}</div>
+              <div class="text-danger fw-bold tabular-nums" style="font-size:11.5px;">Sisa: ${rp(sisa)}</div>
+            </div>
+            <button class="btn btn-sm btn-success py-1 px-2 fw-bold" style="font-size:10.5px;" onclick="bukaLunasiBon('${nama.replace(/'/g, "\'")}', ${sisa})">Lunasi</button>
+          </div>
+        `).join(''));
+      }
 
       // Pengaturan form
       const cfg = STATE.config;
@@ -1316,20 +1385,57 @@
       currentFilterRiwayat = f;
       $('.filter-tab-btn').removeClass('btn-success').addClass('btn-outline-secondary');
       $(`.filter-tab-btn[data-filter="${f}"]`).removeClass('btn-outline-secondary').addClass('btn-success');
-      if (f !== 'uang') $('#filterLaci').val('all');
       renderRiwayat();
     }
 
-    function renderRiwayat() {
+    function getFilteredRiwayatList() {
       const laci = $('#filterLaci').val();
       const q = ($('#searchRiwayat').val() || '').toLowerCase();
-      const list = getAllTxList().filter(tx => {
+      const dari = $('#filterTglDari').val();
+      const sampai = $('#filterTglSampai').val();
+      return getAllTxList().filter(tx => {
         if (currentFilterRiwayat !== 'all' && tx.cat !== currentFilterRiwayat) return false;
         if (laci !== 'all' && tx.laci !== laci) return false;
+        if (dari && (tx.tanggal || '') < dari) return false;
+        if (sampai && (tx.tanggal || '') > sampai) return false;
         if (q && !(tx.judul + ' ' + tx.ket).toLowerCase().includes(q)) return false;
         return true;
       });
+    }
+
+    function renderRiwayat() {
+      const list = getFilteredRiwayatList();
       $('#riwayatListContainer').html(list.length ? list.map(renderTxRowHTML).join('') : '<div class="text-muted text-center py-3 small">Tidak ada transaksi cocok.</div>');
+    }
+
+    function cetakLaporanRiwayat() {
+      document.body.classList.remove('print-receipt');
+      window.print();
+    }
+
+    function exportRiwayatCSV() {
+      const list = getFilteredRiwayatList();
+      if (!list.length) return Swal.fire('Kosong', 'Tidak ada data untuk diexport.', 'info');
+      const header = ['Tanggal', 'Kategori', 'Jenis', 'Laci', 'Judul', 'Nominal', 'Keterangan'];
+      const rows = list.map(tx => [
+        tx.tanggal, tx.cat, tx.badge, tx.laci || '', tx.judul, tx.nominal, (tx.ket || '').replace(/[
+,]+/g, ' ')
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = '﻿' + [header.join(','), ...rows].join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'riwayat-kios-tani-' + todayStr() + '.csv';
+      a.click();
+    }
+
+    function bukaLunasiBon(nama, sisa) {
+      bukaForm('catatBon');
+      $('#jenisBon').val('Bayar');
+      $('#namaBon').val(nama);
+      $('#nominalBon').val(sisa);
+      $('#ketBon').val('Pelunasan bon ' + nama);
     }
 
     function toggleSaldo() { hideSaldo = !hideSaldo; refreshAll(); }
@@ -1604,6 +1710,18 @@
     function cetakStruk58(cat, id) {
       const tx = findTxByCatId(cat, id);
       if (!tx) return;
+      let detailHTML = `<div style="font-size:10px;">${tx.ket || ''}</div>`;
+      if (cat === 'stok') {
+        const s = (STATE.stok || []).find(item => item.id === id);
+        if (s && s.jenis === 'Keluar') {
+          const cfg = STATE.config;
+          const lines = [];
+          if (s.urea > 0) lines.push(`<div class="rc-row"><span>Urea ${s.urea}x</span><span>${rp(s.urea * cfg.jualUrea)}</span></div>`);
+          if (s.phonska > 0) lines.push(`<div class="rc-row"><span>Phonska ${s.phonska}x</span><span>${rp(s.phonska * cfg.jualPhonska)}</span></div>`);
+          if (s.organik > 0) lines.push(`<div class="rc-row"><span>Organik ${s.organik}x</span><span>${rp(s.organik * cfg.jualOrganik)}</span></div>`);
+          if (lines.length) detailHTML = lines.join('');
+        }
+      }
       const area = document.getElementById('print-area-58');
       area.innerHTML = `
         <div class="rc-center">
@@ -1616,14 +1734,16 @@
         <div class="rc-row"><span>Laci</span><span>${tx.laci || '-'}</span></div>
         <div class="rc-line"></div>
         <div><strong>${tx.judul}</strong></div>
-        <div style="font-size:10px;">${tx.ket || ''}</div>
+        ${detailHTML}
         <div class="rc-row" style="font-weight:bold;margin-top:6px;">
           <span>TOTAL</span><span>${tx.nominal > 0 ? rp(tx.nominal) : '-'}</span>
         </div>
         <div class="rc-line"></div>
         <div class="rc-center">Terima Kasih</div>
       `;
+      document.body.classList.add('print-receipt');
       window.print();
+      setTimeout(() => document.body.classList.remove('print-receipt'), 500);
     }
 
     function hapusTx(cat, id) {

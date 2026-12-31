@@ -1,0 +1,18 @@
+{
+  "name": "Kios Tani - Kelompok Tani Rukun Jaya",
+  "short_name": "Kios Tani",
+  "description": "Aplikasi Manajemen Keuangan, Stok Pupuk, dan Bagi Hasil Kelompok Tani Rukun Jaya",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#064E3B",
+  "theme_color": "#064E3B",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Mode Layar Penuh / Sembunyikan Baris Alamat Saat Di-install ke Layar Utama HP -->
+  <meta name="theme-color" content="#064E3B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kios Tani">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <title>Kios Tani App — Kelompok Tani Rukun Jaya</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary-deep: #064E3B;
+      --primary-mid: #047857;
+      --primary-light: #059669;
+      --accent-gold: #F59E0B;
+      --accent-gold-soft: #FEF3C7;
+      --bg-app: #F3F6F4;
+      --surface: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --border: #E5EBE7;
+      --shadow-xs: 0 2px 8px rgba(6, 78, 59, 0.04);
+      --shadow-sm: 0 6px 18px rgba(6, 78, 59, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 88px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* GLOBAL MODERN ICON REFINEMENT */
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      line-height: 1;
+      transition: transform .18s ease, color .18s ease, font-variation-settings .18s ease;
+    }
+
+    /* TOP HEADER */
+    .sb-header {
+      background: var(--surface);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .sb-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(6, 78, 59, .2);
+    }
+    .sb-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .sb-icon-btn .dot-alert {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #DC2626;
+      border: 1.5px solid #fff;
+      display: none;
+    }
+
+    /* HERO BALANCE CARD (DEEP EMERALD) */
+    .sb-hero-wrap { padding: 12px 14px 8px; }
+    .sb-hero-card {
+      background: linear-gradient(135deg, #064E3B 0%, #047857 58%, #059669 100%);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(6, 78, 59, .25);
+      position: relative;
+      overflow: hidden;
+    }
+    .sb-hero-card::after {
+      content: '';
+      position: absolute;
+      right: -32px;
+      top: -32px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+      pointer-events: none;
+    }
+    .sb-pill-riwayat {
+      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .25);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .sb-hero-amount {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 6px 0 4px;
+    }
+    .sb-hero-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, .16);
+      margin: 12px 0;
+    }
+    .sb-badge-bagi {
+      background: #FDE68A;
+      color: #78350F;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* 4 LACI KAS COMPACT CARD (2x2 MOBILE FRIENDLY) */
+    .sb-laci-card {
+      margin: 0 14px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sb-laci-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .sb-laci-box {
+      background: #F8FAF9;
+      border: 1px solid #E8EFEA;
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .sb-laci-box:active { transform: scale(.97); border-color: var(--primary-light); }
+    .sb-laci-info {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .sb-laci-name { font-size: 11px; font-weight: 700; color: var(--primary-deep); line-height: 1.2; flex-shrink: 0; }
+    .sb-laci-sub { font-size: 9.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sb-laci-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    /* STOCK SECTION (3 CARDS IN 1 ROW) */
+    .sb-stock-section { margin: 0 14px 12px; }
+    .sb-stock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .sb-stock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .sb-stock-card:active { transform: scale(.96); border-color: var(--primary-mid); }
+    .sb-stock-title { font-size: 11px; font-weight: 700; color: var(--text-primary); }
+    .sb-stock-num { font-size: 18px; font-weight: 800; color: var(--primary-deep); line-height: 1.2; margin: 3px 0; }
+    .sb-stock-num.low { color: #DC2626; }
+    .sb-stock-sub { font-size: 9.5px; color: var(--text-secondary); }
+
+    /* QUICK MENU 4x2 */
+    .sb-menu-card {
+      margin: 0 14px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px 12px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sb-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 4px;
+    }
+    .sb-menu-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    .sb-menu-item:active { transform: scale(.93); }
+    .sb-menu-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #F0FDF4 0%, #DCFCE7 100%);
+      color: #065F46;
+      border: 1px solid rgba(4, 120, 87, .12);
+      box-shadow: 0 3px 10px rgba(6, 78, 59, .06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sb-menu-icon .material-symbols-rounded { font-size: 21px; font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24; }
+    .sb-menu-icon.warn { background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%); color: #B45309; border-color: rgba(217, 119, 6, .16); }
+    .sb-menu-icon.danger { background: linear-gradient(145deg, #FEF2F2 0%, #FEE2E2 100%); color: #B91C1C; border-color: rgba(220, 38, 38, .14); }
+    .sb-menu-label { font-size: 10.5px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .sb-float-badge {
+      position: absolute;
+      top: -6px;
+      right: 4px;
+      background: var(--accent-gold);
+      color: #78350F;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+    }
+
+    /* TRANSACTION LIST */
+    .transaction-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .tx-icon-box {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      border: 1px solid transparent;
+    }
+    .tx-icon-box .material-symbols-rounded { font-size: 20px; font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24; }
+    .tx-icon-in { background: linear-gradient(145deg, #ECFDF5, #D1FAE5); color: #047857; border-color: rgba(4, 120, 87, .12); }
+    .tx-icon-out { background: linear-gradient(145deg, #FEF2F2, #FEE2E2); color: #DC2626; border-color: rgba(220, 38, 38, .12); }
+    .tx-icon-move { background: linear-gradient(145deg, #EFF6FF, #DBEAFE); color: #1D4ED8; border-color: rgba(29, 78, 216, .12); }
+    .tx-details { flex: 1; min-width: 0; }
+    .tx-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .tx-meta { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* FLOATING JUAL PUPUK BUTTON */
+    .fab-jual-float {
+      position: fixed;
+      right: 14px;
+      bottom: 80px;
+      z-index: 950;
+      background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, .35);
+      cursor: pointer;
+    }
+    .fab-jual-float:active { transform: scale(.95); }
+
+    /* BOTTOM NAVIGATION */
+    .modern-bottom-nav {
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 6px 8px;
+      background: #FFFFFF;
+      border-top: 1px solid #E5EBE7;
+      box-shadow: 0 -6px 24px rgba(6, 78, 59, .07);
+    }
+    .nav-item {
+      position: relative;
+      min-width: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 8px;
+      color: #94A3B8;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .2s ease;
+    }
+    .nav-item .material-symbols-rounded { font-size: 23px; font-variation-settings: 'FILL' 0, 'wght' 350, 'opsz' 24; }
+    .nav-item.active { color: var(--primary-deep); }
+    .nav-item.active .material-symbols-rounded { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; transform: translateY(-1px); }
+    .nav-fab-center {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, .32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-14px);
+      cursor: pointer;
+    }
+
+    /* BOTTOM SHEET MODAL */
+    .modal-bottom-sheet .modal-dialog { margin: 0; position: fixed; bottom: 0; left: 0; right: 0; max-width: 100%; }
+    .modal-bottom-sheet .modal-content { border-radius: 24px 24px 0 0; border: none; max-height: 90vh; overflow-y: auto; }
+    .drag-handle { width: 42px; height: 4px; background: #CBD5E1; border-radius: 999px; margin: 6px auto 12px; }
+    .menu-card-grid {
+      appearance: none;
+      background: #fff;
+      border: 1px solid #E5EBE7;
+      border-radius: 18px;
+      padding: 15px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.04);
+      cursor: pointer;
+    }
+    .menu-card-grid .menu-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .menu-card-grid .menu-title { font-size: 11px; font-weight: 700; color: #0F172A; }
+
+    /* VIEWS & CARDS */
+    .app-view { display: none; }
+    .app-view.active { display: block; }
+    .clean-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .badge-status {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .accordion-btn-custom {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: none;
+      padding: 13px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+    }
+    .tx-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Logo Header */
+    .sb-avatar-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1.5px solid #D1FAE5;
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, .14);
+    }
+
+    /* Desktop Phone Frame (480px centered) */
+    @media (min-width: 521px) {
+      html { background: #E5EAE7; }
+      body {
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100vh;
+        background: var(--bg-app);
+        box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+        position: relative;
+      }
+      .modern-bottom-nav {
+        max-width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .fab-jual-float {
+        right: calc(50% - 226px);
+      }
+      .modal-bottom-sheet .modal-dialog {
+        max-width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+      }
+    }
+
+    /* Thermal 58mm Print Area & Report Print Mode */
+    #print-area-58 { display: none; }
+    @media print {
+      body.print-receipt * { visibility: hidden !important; }
+      body.print-receipt #print-area-58,
+      body.print-receipt #print-area-58 * { visibility: visible !important; }
+      body.print-receipt #print-area-58 {
+        display: block !important;
+        position: fixed;
+        top: 0; left: 0;
+        width: 58mm;
+        padding: 4mm;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: #000;
+        background: #fff;
+      }
+      body.print-receipt .rc-center { text-align: center; }
+      body.print-receipt .rc-line { border-top: 1px dashed #000; margin: 6px 0; }
+      body.print-receipt .rc-row { display: flex; justify-content: space-between; margin: 2px 0; }
+
+      body:not(.print-receipt) .modern-bottom-nav,
+      body:not(.print-receipt) .fab-jual-float,
+      body:not(.print-receipt) .tx-action-btn,
+      body:not(.print-receipt) .btn-group,
+      body:not(.print-receipt) #filterRiwayatWrap,
+      body:not(.print-receipt) .sb-icon-btn { display: none !important; }
+      body:not(.print-receipt) { max-width: 100% !important; background: #fff !important; box-shadow: none !important; padding-bottom: 0 !important; }
+      body:not(.print-receipt) .transaction-item { break-inside: avoid; box-shadow: none !important; border: 1px solid #ddd !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="print-area-58"></div>
+
+  <!-- TOP HEADER -->
+  <header class="sb-header">
+    <div class="d-flex align-items-center gap-2 min-w-0">
+      <img src="./logo.png" alt="Logo Rukun Jaya" class="sb-avatar-img">
+      <div class="min-w-0">
+        <div class="fw-bold text-dark text-truncate" style="font-size:13.5px;">Kelompok Tani Rukun Jaya</div>
+        <div class="text-muted text-truncate" style="font-size:10.5px;" id="headerSubInfo">Periode Aktif • Offline Mode</div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="sb-icon-btn" onclick="tampilkanStatusPrinter()" title="Status Printer">
+        <span class="material-symbols-rounded" style="font-size:19px;" id="headerPrintIcon">print</span>
+      </button>
+      <button class="sb-icon-btn" onclick="switchView('keuangan', $('.nav-item').eq(2))" title="Peringatan & Audit">
+        <span class="material-symbols-rounded" style="font-size:19px;">notifications</span>
+        <span class="dot-alert" id="headerDotAlert"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: BERANDA ==================== -->
+  <div id="view-beranda" class="app-view active">
+    <div class="sb-hero-wrap">
+      <div class="sb-hero-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-1" style="font-size:11.5px; opacity:.9;">
+            <span>Total Kas Operasional</span>
+            <span class="material-symbols-rounded" style="font-size:16px; cursor:pointer;" id="btnToggleSaldo" onclick="toggleSaldo()">visibility</span>
+          </div>
+          <div class="sb-pill-riwayat" onclick="switchView('riwayat', $('.nav-item').eq(1))">
+            <span>Riwayat</span>
+            <span class="material-symbols-rounded" style="font-size:15px;">chevron_right</span>
+          </div>
+        </div>
+        <div class="sb-hero-amount tabular-nums" id="heroTotalSaldo">Rp 0</div>
+        <div style="font-size:10.5px; opacity:.85;">
+          Cadangan Kas Modal: <strong class="tabular-nums" id="heroCadanganModal">Rp 0</strong>
+        </div>
+        <div class="sb-hero-divider"></div>
+        <div class="row g-2">
+          <div class="col-6" onclick="bukaRiwayatLaci('Kas Pupuk')" style="cursor:pointer;">
+            <div style="font-size:10.5px; opacity:.85;">Kas Pupuk &gt;</div>
+            <div class="fw-bold tabular-nums" style="font-size:13.5px;" id="heroKasPupuk">Rp 0</div>
+            <div style="font-size:9.5px; opacity:.75;">Uang perputaran penjualan</div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center justify-content-between">
+              <span style="font-size:10.5px; opacity:.85;">Laba &amp; Poktan &gt;</span>
+              <button class="sb-badge-bagi" onclick="switchView('keuangan', $('.nav-item').eq(2)); $('#colLaba').collapse('show');">Bagi Hasil</button>
+            </div>
+            <div class="fw-bold tabular-nums" style="font-size:13.5px;" id="heroLabaPoktan">Rp 0</div>
+            <div style="font-size:9.5px; opacity:.75;">Pengurus + Kas Poktan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RINCIAN 4 LACI KAS (2x2) -->
+    <div class="sb-laci-card">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="fw-bold text-dark" style="font-size:12px;">Rincian Alokasi Kas</div>
+        <button class="btn btn-sm py-0 px-2 fw-bold" style="font-size:10px; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; border-radius:999px;" onclick="bukaTransferModalKePupuk()">
+          + Modal ke Pupuk
+        </button>
+      </div>
+      <div class="sb-laci-grid">
+        <div class="sb-laci-box" onclick="bukaRiwayatLaci('Kas Pupuk')">
+          <div class="sb-laci-info">
+            <div class="sb-laci-name">Pupuk</div>
+            <div class="sb-laci-sub">Pendapatan</div>
+          </div>
+          <div class="sb-laci-val tabular-nums" id="laciPupuk">Rp 0</div>
+        </div>
+        <div class="sb-laci-box" onclick="bukaTransferModalKePupuk()">
+          <div class="sb-laci-info">
+            <div class="sb-laci-name">Modal</div>
+            <div class="sb-laci-sub">Modal Beli</div>
+          </div>
+          <div class="sb-laci-val tabular-nums" id="laciModal">Rp 0</div>
+        </div>
+        <div class="sb-laci-box" onclick="bukaRiwayatLaci('Kas Pengurus')">
+          <div class="sb-laci-info">
+            <div class="sb-laci-name">Pengurus</div>
+            <div class="sb-laci-sub">Laba Bersih</div>
+          </div>
+          <div class="sb-laci-val tabular-nums" id="laciPengurus">Rp 0</div>
+        </div>
+        <div class="sb-laci-box" onclick="bukaRiwayatLaci('Kas Poktan')">
+          <div class="sb-laci-info">
+            <div class="sb-laci-name">Poktan</div>
+            <div class="sb-laci-sub">Fee Kelompok</div>
+          </div>
+          <div class="sb-laci-val tabular-nums" id="laciPoktan">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT AREA -->
+    <div class="px-3 mb-2" id="berandaAlertArea" style="display:none;"></div>
+
+    <!-- 3 KARTU PUPUK SEJAJAR -->
+    <div class="sb-stock-section">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="d-flex align-items-center gap-1 fw-bold text-dark" style="font-size:12.5px;">
+          <span class="material-symbols-rounded" style="font-size:18px; color:var(--primary-mid);">warehouse</span>
+          <span>Stok Gudang</span>
+        </div>
+        <div class="text-muted" style="font-size:10.5px;">Ketuk pupuk untuk jual cepat</div>
+      </div>
+      <div class="sb-stock-grid">
+        <div class="sb-stock-card" onclick="bukaFormJualPreset('urea')">
+          <div class="sb-stock-title">Urea</div>
+          <div class="sb-stock-num tabular-nums" id="stokUrea">0</div>
+          <div class="sb-stock-sub">Sak (50kg)</div>
+        </div>
+        <div class="sb-stock-card" onclick="bukaFormJualPreset('phonska')">
+          <div class="sb-stock-title">Phonska</div>
+          <div class="sb-stock-num tabular-nums" id="stokPhonska">0</div>
+          <div class="sb-stock-sub">Sak (50kg)</div>
+        </div>
+        <div class="sb-stock-card" onclick="bukaFormJualPreset('organik')">
+          <div class="sb-stock-title">Organik</div>
+          <div class="sb-stock-num tabular-nums" id="stokOrganik">0</div>
+          <div class="sb-stock-sub">Sak (40kg)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU CEPAT 4x2 -->
+    <div class="sb-menu-card">
+      <div class="sb-menu-grid">
+        <div class="sb-menu-item" onclick="bukaForm('jual')">
+          <span class="sb-float-badge">Cepat</span>
+          <div class="sb-menu-icon"><span class="material-symbols-rounded">shopping_bag</span></div>
+          <span class="sb-menu-label">Penjualan</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaForm('beliStok')">
+          <div class="sb-menu-icon"><span class="material-symbols-rounded">local_shipping</span></div>
+          <span class="sb-menu-label">Pengadaan</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaForm('uangMasuk')">
+          <div class="sb-menu-icon"><span class="material-symbols-rounded">trending_up</span></div>
+          <span class="sb-menu-label">Kas Masuk</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaForm('uangKeluar')">
+          <div class="sb-menu-icon danger"><span class="material-symbols-rounded">trending_down</span></div>
+          <span class="sb-menu-label">Kas Keluar</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaForm('pindahUang')">
+          <div class="sb-menu-icon"><span class="material-symbols-rounded">sync_alt</span></div>
+          <span class="sb-menu-label">Mutasi Kas</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaForm('catatBon')">
+          <span class="sb-float-badge" id="sb-bon-badge" style="display:none; background:#DC2626; color:#fff;">Piutang</span>
+          <div class="sb-menu-icon danger"><span class="material-symbols-rounded">account_balance_wallet</span></div>
+          <span class="sb-menu-label">Piutang</span>
+        </div>
+        <div class="sb-menu-item" onclick="switchView('keuangan', $('.nav-item').eq(2)); $('#colLaba').collapse('show');">
+          <div class="sb-menu-icon warn"><span class="material-symbols-rounded">donut_large</span></div>
+          <span class="sb-menu-label">Bagi Hasil</span>
+        </div>
+        <div class="sb-menu-item" onclick="bukaPilihAksi()">
+          <div class="sb-menu-icon"><span class="material-symbols-rounded">grid_view</span></div>
+          <span class="sb-menu-label">Lainnya</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSAKSI TERAKHIR -->
+    <div class="px-3 pb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="fw-bold text-dark" style="font-size:12.5px;">Transaksi Terakhir</div>
+        <a href="javascript:void(0)" class="text-decoration-none fw-bold" style="font-size:11px; color:var(--primary-mid);" onclick="switchView('riwayat', $('.nav-item').eq(1))">Lihat Semua</a>
+      </div>
+      <div id="berandaRecentList"></div>
+    </div>
+
+    <!-- TOMBOL MELAYANG JUAL PUPUK -->
+    <button class="fab-jual-float" onclick="bukaForm('jual')" title="Jual Pupuk Cepat">
+      <span class="material-symbols-rounded" style="font-size:18px;">shopping_bag</span>
+      <span>Jual Pupuk</span>
+    </button>
+  </div>
+
+  <!-- ==================== VIEW 2: RIWAYAT ==================== -->
+  <div id="view-riwayat" class="app-view">
+    <div class="p-3">
+      <div class="clean-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
+          <div class="fw-bold text-dark" style="font-size:14px;">Riwayat Transaksi</div>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-outline-primary py-1 px-2 fw-bold" style="font-size:11px;" onclick="exportRiwayatCSV()">
+              <span class="material-symbols-rounded" style="font-size:15px;">download</span> CSV/Excel
+            </button>
+            <button class="btn btn-sm btn-outline-success py-1 px-2 fw-bold" style="font-size:11px;" onclick="cetakLaporanRiwayat()">
+              <span class="material-symbols-rounded" style="font-size:15px;">print</span> Cetak
+            </button>
+          </div>
+        </div>
+        <div class="btn-group w-100 mb-2" role="group">
+          <button class="btn btn-sm btn-success fw-bold filter-tab-btn" data-filter="all" onclick="setFilterRiwayat('all')">Semua</button>
+          <button class="btn btn-sm btn-outline-secondary fw-bold filter-tab-btn" data-filter="uang" onclick="setFilterRiwayat('uang')">Uang</button>
+          <button class="btn btn-sm btn-outline-secondary fw-bold filter-tab-btn" data-filter="stok" onclick="setFilterRiwayat('stok')">Stok</button>
+          <button class="btn btn-sm btn-outline-secondary fw-bold filter-tab-btn" data-filter="bon" onclick="setFilterRiwayat('bon')">Buku Bon</button>
+        </div>
+        <div id="filterRiwayatWrap">
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <select id="filterLaci" class="form-select form-select-sm" onchange="renderRiwayat()">
+                <option value="all">Semua Laci Kas</option>
+                <option value="Kas Pupuk">Kas Pupuk</option>
+                <option value="Kas Modal">Kas Modal</option>
+                <option value="Kas Pengurus">Kas Pengurus</option>
+                <option value="Kas Poktan">Kas Poktan</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <input type="text" id="searchRiwayat" class="form-control form-control-sm" placeholder="Cari keterangan..." oninput="renderRiwayat()">
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="text-muted" style="font-size:9.5px;">Dari Tanggal</label>
+              <input type="date" id="filterTglDari" class="form-control form-control-sm" onchange="renderRiwayat()">
+            </div>
+            <div class="col-6">
+              <label class="text-muted" style="font-size:9.5px;">Sampai Tanggal</label>
+              <input type="date" id="filterTglSampai" class="form-control form-control-sm" onchange="renderRiwayat()">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="riwayatListContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: KEUANGAN ==================== -->
+  <div id="view-keuangan" class="app-view">
+    <div class="p-3">
+      <!-- KARTU RINGKASAN EKSEKUTIF -->
+      <div class="clean-card mb-3" style="background:linear-gradient(135deg,#064E3B 0%,#047857 100%); color:#fff; border:none;">
+        <div class="fw-bold mb-2" style="font-size:12px; opacity:.9;">Ringkasan Eksekutif</div>
+        <div class="row g-2 text-center">
+          <div class="col-4">
+            <div style="font-size:9.5px; opacity:.8;">Total Kas Tunai</div>
+            <div class="fw-bold tabular-nums" style="font-size:12.5px;" id="keuTotalKas">Rp 0</div>
+          </div>
+          <div class="col-4 border-start border-end border-light border-opacity-25">
+            <div style="font-size:9.5px; opacity:.8;">Laba Bersih</div>
+            <div class="fw-bold tabular-nums" style="font-size:12.5px; color:#FDE68A;" id="keuLabaBersih">Rp 0</div>
+          </div>
+          <div class="col-4">
+            <div style="font-size:9.5px; opacity:.8;">Piutang Anggota</div>
+            <div class="fw-bold tabular-nums" style="font-size:12.5px;" id="keuPiutang">Rp 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column gap-2">
+        <!-- 1. Bagi Hasil Otomatis -->
+        <div class="clean-card p-0 overflow-hidden">
+          <button class="accordion-btn-custom" data-bs-toggle="collapse" data-bs-target="#colLaba">
+            <span><span class="material-symbols-rounded text-warning me-1" style="font-size:18px;">donut_large</span> Bagi Hasil Otomatis (1 Klik)</span>
+            <span class="material-symbols-rounded" style="font-size:18px;">expand_more</span>
+          </button>
+          <div id="colLaba" class="collapse show border-top">
+            <div class="p-3 small" id="bagiHasilContent"></div>
+          </div>
+        </div>
+
+        <!-- 2. Rekap Laba per MT -->
+        <div class="clean-card p-0 overflow-hidden">
+          <button class="accordion-btn-custom" data-bs-toggle="collapse" data-bs-target="#colLabaMT">
+            <span><span class="material-symbols-rounded text-success me-1" style="font-size:18px;">calendar_month</span> Rekap Laba per MT</span>
+            <span class="material-symbols-rounded" style="font-size:18px;">expand_more</span>
+          </button>
+          <div id="colLabaMT" class="collapse show border-top">
+            <div class="p-3 small" id="labaMTContent"></div>
+          </div>
+        </div>
+
+        <!-- 3. Cek Uang Setoran -->
+        <div class="clean-card p-0 overflow-hidden">
+          <button class="accordion-btn-custom" data-bs-toggle="collapse" data-bs-target="#colAudit">
+            <span><span class="material-symbols-rounded text-primary me-1" style="font-size:18px;">fact_check</span> Cek Uang Setoran</span>
+            <span class="material-symbols-rounded" style="font-size:18px;">expand_more</span>
+          </button>
+          <div id="colAudit" class="collapse border-top">
+            <div class="p-3 small" id="auditContent"></div>
+          </div>
+        </div>
+
+        <!-- 4. Rekap Piutang per Anggota -->
+        <div class="clean-card p-0 overflow-hidden">
+          <button class="accordion-btn-custom" data-bs-toggle="collapse" data-bs-target="#colPiutangAnggota">
+            <span><span class="material-symbols-rounded text-danger me-1" style="font-size:18px;">account_balance_wallet</span> Rekap Piutang Anggota</span>
+            <span class="material-symbols-rounded" style="font-size:18px;">expand_more</span>
+          </button>
+          <div id="colPiutangAnggota" class="collapse show border-top">
+            <div class="p-3 small" id="rekapPiutangContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: PROFIL / PENGATURAN ==================== -->
+  <div id="view-pengaturan" class="app-view">
+    <div class="p-3 d-flex flex-column gap-3">
+      <!-- SINKRONISASI GOOGLE SHEETS -->
+      <div class="clean-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="fw-bold text-dark d-flex align-items-center gap-1" style="font-size:13.5px;">
+            <span class="material-symbols-rounded text-success" style="font-size:19px;">cloud_sync</span>
+            <span>Sinkronisasi Google Sheets</span>
+          </div>
+          <span class="badge-status bg-light text-secondary border" id="gasStatusBadge">Offline</span>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-bold mb-1">URL Web App Google Apps Script</label>
+          <input type="url" id="gasUrlInput" class="form-control form-control-sm" placeholder="https://script.google.com/macros/s/.../exec">
+          <div class="form-text" style="font-size:10px;">Tempel URL hasil Deploy Web App dari <code>Code.gs</code>.</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-success fw-bold flex-fill" onclick="pushKeSheets()">
+            <span class="material-symbols-rounded" style="font-size:15px;">cloud_upload</span> Kirim ke Sheets
+          </button>
+          <button class="btn btn-sm btn-outline-success fw-bold flex-fill" onclick="pullDariSheets()">
+            <span class="material-symbols-rounded" style="font-size:15px;">cloud_download</span> Tarik dari Sheets
+          </button>
+        </div>
+      </div>
+
+      <!-- PENGATURAN HARGA -->
+      <div class="clean-card">
+        <div class="fw-bold text-dark mb-2" style="font-size:13.5px;">Pengaturan Harga Pupuk (Rp / Sak)</div>
+        <div class="row g-2 mb-2">
+          <div class="col-6"><label class="small text-muted">Jual Urea</label><input type="number" id="cfgJualUrea" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Beli Urea (HPP)</label><input type="number" id="cfgBeliUrea" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Jual Phonska</label><input type="number" id="cfgJualPhonska" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Beli Phonska (HPP)</label><input type="number" id="cfgBeliPhonska" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Jual Organik</label><input type="number" id="cfgJualOrganik" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Beli Organik (HPP)</label><input type="number" id="cfgBeliOrganik" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Fee Poktan / Sak</label><input type="number" id="cfgFeePoktan" class="form-control form-control-sm tabular-nums"></div>
+          <div class="col-6"><label class="small text-muted">Biaya Ops / Sak</label><input type="number" id="cfgBiayaOps" class="form-control form-control-sm tabular-nums"></div>
+        </div>
+        <button class="btn btn-sm btn-success w-100 fw-bold" onclick="simpanPengaturan()">Simpan Pengaturan</button>
+      </div>
+
+      <!-- BACKUP & RESET -->
+      <div class="clean-card">
+        <div class="fw-bold text-dark mb-2" style="font-size:13.5px;">Data &amp; Backup</div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-primary fw-bold flex-fill" onclick="exportBackupJSON()">Backup JSON</button>
+          <button class="btn btn-sm btn-outline-danger fw-bold flex-fill" onclick="resetDataDemo()">Reset Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav class="modern-bottom-nav">
+    <div class="nav-item active" onclick="switchView('beranda', this)">
+      <span class="material-symbols-rounded">home</span>
+      <span>Beranda</span>
+    </div>
+    <div class="nav-item" onclick="switchView('riwayat', this)">
+      <span class="material-symbols-rounded">receipt_long</span>
+      <span>Riwayat</span>
+    </div>
+    <button class="nav-fab-center" onclick="aksiFabTengah()" title="Aksi Cepat">
+      <span class="material-symbols-rounded" style="font-size:28px;" id="fabTengahIcon">add</span>
+    </button>
+    <div class="nav-item" onclick="switchView('keuangan', this)">
+      <span class="material-symbols-rounded">donut_large</span>
+      <span>Keuangan</span>
+    </div>
+    <div class="nav-item" onclick="switchView('pengaturan', this)">
+      <span class="material-symbols-rounded">person</span>
+      <span>Profil</span>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: PILIH AKSI ==================== -->
+  <div class="modal fade modal-bottom-sheet" id="modalPilihAksi" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content p-3 pb-4">
+      <div class="drag-handle"></div>
+      <div class="fw-bold text-center mb-3" style="font-size:14px;">Pilih Transaksi</div>
+      <div class="row g-2">
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('jual')"><div class="menu-icon bg-success text-white"><span class="material-symbols-rounded">shopping_bag</span></div><div class="menu-title">Jual Pupuk</div></button></div>
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('beliStok')"><div class="menu-icon bg-dark text-white"><span class="material-symbols-rounded">local_shipping</span></div><div class="menu-title">Pengadaan</div></button></div>
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('uangMasuk')"><div class="menu-icon text-success" style="background:#ECFDF5;"><span class="material-symbols-rounded">trending_up</span></div><div class="menu-title">Kas Masuk</div></button></div>
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('uangKeluar')"><div class="menu-icon text-danger" style="background:#FEF2F2;"><span class="material-symbols-rounded">trending_down</span></div><div class="menu-title">Kas Keluar</div></button></div>
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('pindahUang')"><div class="menu-icon text-primary" style="background:#EFF6FF;"><span class="material-symbols-rounded">sync_alt</span></div><div class="menu-title">Mutasi Kas</div></button></div>
+        <div class="col-4"><button class="menu-card-grid" onclick="bukaForm('catatBon')"><div class="menu-icon text-warning" style="background:#FFFBEB;"><span class="material-symbols-rounded">account_balance_wallet</span></div><div class="menu-title">Piutang</div></button></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ==================== MODAL: JUAL PUPUK ==================== -->
+  <div class="modal fade modal-bottom-sheet" id="modalJualPupuk" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content p-3 pb-4">
+      <div class="drag-handle"></div>
+      <div class="fw-bold mb-2" style="font-size:15px;">Jual Pupuk</div>
+      <div class="row g-2 mb-2">
+        <div class="col-6"><label class="small fw-bold">Tanggal</label><input type="date" id="tglJual" class="form-control form-control-sm"></div>
+        <div class="col-6">
+          <label class="small fw-bold">Metode Bayar</label>
+          <select id="metodeJual" class="form-select form-select-sm" onchange="$('#wrapNamaBon').toggle(this.value==='Bon')">
+            <option value="Tunai">Tunai (Masuk Kas Pupuk)</option>
+            <option value="Bon">Bon / Piutang Anggota</option>
+            <option value="Titip">Titip Kuli (Belum Setor)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-4"><label class="small fw-bold">Urea (sak)</label><input type="number" id="jualUrea" class="form-control form-control-sm tabular-nums" value="0" min="0" oninput="hitungTotalJual()"></div>
+        <div class="col-4"><label class="small fw-bold">Phonska (sak)</label><input type="number" id="jualPhonska" class="form-control form-control-sm tabular-nums" value="0" min="0" oninput="hitungTotalJual()"></div>
+        <div class="col-4"><label class="small fw-bold">Organik (sak)</label><input type="number" id="jualOrganik" class="form-control form-control-sm tabular-nums" value="0" min="0" oninput="hitungTotalJual()"></div>
+      </div>
+      <div class="mb-2" id="wrapNamaBon" style="display:none;">
+        <label class="small fw-bold">Nama Anggota (Piutang)</label>
+        <input type="text" id="namaBonJual" class="form-control form-control-sm" placeholder="Contoh: Pak Budi">
+      </div>
+      <div class="mb-2"><label class="small fw-bold">Keterangan</label><input type="text" id="ketJual" class="form-control form-control-sm" placeholder="Catatan penjualan..."></div>
+      <div class="p-2 rounded mb-3 d-flex justify-content-between align-items-center" style="background:#ECFDF5; border:1px solid #A7F3D0;">
+        <span class="small fw-bold text-success">Total Penjualan</span>
+        <strong class="text-success tabular-nums" id="previewTotalJual">Rp 0</strong>
+      </div>
+      <button class="btn btn-success w-100 fw-bold" onclick="submitJual()">Simpan Penjualan</button>
+    </div></div>
+  </div>
+
+  <!-- ==================== MODAL: PENGADAAN (BELI STOK) ==================== -->
+  <div class="modal fade modal-bottom-sheet" id="modalBeliStok" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content p-3 pb-4">
+      <div class="drag-handle"></div>
+      <div class="fw-bold mb-2" style="font-size:15px;">Pengadaan / Beli Stok Pupuk</div>
+      <div class="row g-2 mb-2">
+        <div class="col-6"><label class="small fw-bold">Tanggal</label><input type="date" id="tglBeli" class="form-control form-control-sm"></div>
+        <div class="col-6">
+          <label class="small fw-bold">Sumber Dana</label>
+          <select id="asalBeli" class="form-select form-select-sm">
+            <option value="Kas Modal">Kas Modal</option>
+            <option value="Kas Pupuk">Kas Pupuk</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-4"><label class="small fw-bold">Urea (sak)</label><input type="number" id="beliUrea" class="form-control form-control-sm tabular-nums" value="0" min="0"></div>
+        <div class="col-4"><label class="small fw-bold">Phonska (sak)</label><input type="number" id="beliPhonska" class="form-control form-control-sm tabular-nums" value="0" min="0"></div>
+        <div class="col-4"><label class="small fw-bold">Organik (sak)</label><input type="number" id="beliOrganik" class="form-control form-control-sm tabular-nums" value="0" min="0"></div>
+      </div>
+      <div class="mb-3"><label class="small fw-bold">Keterangan</label><input type="text" id="ketBeli" class="form-control form-control-sm" placeholder="Contoh: Kulakan Gudang KUD"></div>
+      <button class="btn btn-success w-100 fw-bold" onclick="submitBeliStok()">Simpan Pengadaan</button>
+    </div></div>
+  </div>
+
+  <!-- ==================== MODAL: UANG (MASUK / KELUAR / MUTASI) ==================== -->
+  <div class="modal fade modal-bottom-sheet" id="modalUang" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content p-3 pb-4">
+      <div class="drag-handle"></div>
+      <div class="fw-bold mb-2" style="font-size:15px;" id="modalUangTitle">Transaksi Kas</div>
+      <input type="hidden" id="uangJenis">
+      <div class="mb-2"><label class="small fw-bold">Tanggal</label><input type="date" id="tglUang" class="form-control form-control-sm"></div>
+      <div class="row g-2 mb-2">
+        <div class="col-6" id="wrapAsal">
+          <label class="small fw-bold">Laci Asal</label>
+          <select id="uangAsal" class="form-select form-select-sm">
+            <option value="Kas Pupuk">Kas Pupuk</option>
+            <option value="Kas Modal">Kas Modal</option>
+            <option value="Kas Pengurus">Kas Pengurus</option>
+            <option value="Kas Poktan">Kas Poktan</option>
+          </select>
+        </div>
+        <div class="col-6" id="wrapTujuan">
+          <label class="small fw-bold">Laci Tujuan</label>
+          <select id="uangTujuan" class="form-select form-select-sm">
+            <option value="Kas Pupuk">Kas Pupuk</option>
+            <option value="Kas Modal">Kas Modal</option>
+            <option value="Kas Pengurus">Kas Pengurus</option>
+            <option value="Kas Poktan">Kas Poktan</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-2"><label class="small fw-bold">Nominal (Rp)</label><input type="number" id="uangNominal" class="form-control form-control-sm tabular-nums" placeholder="0"></div>
+      <div class="mb-3"><label class="small fw-bold">Keterangan</label><input type="text" id="uangKet" class="form-control form-control-sm" placeholder="Catatan transaksi..."></div>
+      <button class="btn btn-success w-100 fw-bold" onclick="submitUang()">Simpan Transaksi</button>
+    </div></div>
+  </div>
+
+  <!-- ==================== MODAL: PIUTANG / BON ==================== -->
+  <div class="modal fade modal-bottom-sheet" id="modalBon" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content p-3 pb-4">
+      <div class="drag-handle"></div>
+      <div class="fw-bold mb-2" style="font-size:15px;">Catat Piutang / Cicilan Bon</div>
+      <div class="row g-2 mb-2">
+        <div class="col-6"><label class="small fw-bold">Tanggal</label><input type="date" id="tglBon" class="form-control form-control-sm"></div>
+        <div class="col-6">
+          <label class="small fw-bold">Jenis</label>
+          <select id="jenisBon" class="form-select form-select-sm">
+            <option value="Hutang">Hutang Baru</option>
+            <option value="Bayar">Bayar / Cicilan</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-2"><label class="small fw-bold">Nama Anggota</label><input type="text" id="namaBon" class="form-control form-control-sm" placeholder="Contoh: Pak Slamet"></div>
+      <div class="mb-2"><label class="small fw-bold">Nominal (Rp)</label><input type="number" id="nominalBon" class="form-control form-control-sm tabular-nums" placeholder="0"></div>
+      <div class="mb-3"><label class="small fw-bold">Keterangan</label><input type="text" id="ketBon" class="form-control form-control-sm" placeholder="Catatan..."></div>
+      <button class="btn btn-success w-100 fw-bold" onclick="submitBon()">Simpan Catatan Bon</button>
+    </div></div>
+  </div>
+
+  <script>
+    const DB_KEY = 'KIOS_TANI_RUKUN_JAYA_DB_V1';
+    const GAS_KEY = 'KIOS_TANI_GAS_URL';
+    let STATE = null;
+    let hideSaldo = false;
+    let currentFilterRiwayat = 'all';
+    let currentView = 'beranda';
+
+    function rp(n) {
+      const val = Math.round(Number(n) || 0);
+      return 'Rp ' + val.toLocaleString('id-ID');
+    }
+    function todayStr() { return new Date().toISOString().split('T')[0]; }
+    function genId(prefix) { return prefix + '-' + Date.now() + '-' + Math.floor(Math.random() * 999); }
+
+    function getDataAwal() {
+      return {
+        config: {
+          jualUrea: 112500, beliUrea: 100000,
+          jualPhonska: 115000, beliPhonska: 102000,
+          jualOrganik: 34000, beliOrganik: 28000,
+          feePoktan: 2000, biayaOps: 3000
+        },
+        uang: [
+          { id: 'U-1', tanggal: '2026-01-05', jenis: 'Masuk', asal: '', tujuan: 'Kas Modal', nominal: 6500000, ket: 'Modal Awal Poktan', refId: '', status: 'AKTIF' },
+          { id: 'U-2', tanggal: '2026-01-10', jenis: 'Masuk', asal: '', tujuan: 'Kas Pupuk', nominal: 1125000, ket: 'Penjualan Tunai 10 sak Urea', refId: 'JUAL-1', status: 'AKTIF' }
+        ],
+        stok: [
+          { id: 'S-1', tanggal: '2026-01-06', jenis: 'Masuk', urea: 40, phonska: 30, organik: 25, ket: 'Pengadaan Awal Gudang', metode: '', snapJual: 0, snapBeli: 0, snapPoktan: 0, snapOps: 0, refId: '', bagi: true, status: 'AKTIF' },
+          { id: 'S-2', tanggal: '2026-01-10', jenis: 'Keluar', urea: 10, phonska: 0, organik: 0, ket: 'Penjualan Tunai', metode: 'Tunai', snapJual: 1125000, snapBeli: 1000000, snapPoktan: 20000, snapOps: 30000, refId: 'JUAL-1', bagi: false, status: 'AKTIF' }
+        ],
+        bon: [],
+        rekap: []
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        STATE = raw ? JSON.parse(raw) : getDataAwal();
+      } catch (e) { STATE = getDataAwal(); }
+      const savedUrl = localStorage.getItem(GAS_KEY) || '';
+      $('#gasUrlInput').val(savedUrl);
+      updateGasBadge(!!savedUrl);
+      refreshAll();
+    }
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(STATE)); }
+
+    function updateGasBadge(connected) {
+      const b = $('#gasStatusBadge');
+      if (connected) {
+        b.text('Terhubung').removeClass('bg-light text-secondary').addClass('bg-success-subtle text-success');
+        $('#headerSubInfo').text('Periode Aktif • Sheets Ready');
+      } else {
+        b.text('Offline').removeClass('bg-success-subtle text-success').addClass('bg-light text-secondary');
+        $('#headerSubInfo').text('Periode Aktif • Offline Mode');
+      }
+    }
+
+    function getPeriodeMT(tgl) {
+      if (!tgl || tgl.length < 7) return 'Lainnya';
+      const thn = tgl.slice(0, 4);
+      const bln = parseInt(tgl.slice(5, 7), 10);
+      if (bln >= 1 && bln <= 4) return `MT1 ${thn}`;
+      if (bln >= 5 && bln <= 8) return `MT2 ${thn}`;
+      return `MT3 ${thn}`;
+    }
+
+    function hitungLabaPerMT() {
+      const map = {};
+      (STATE.stok || []).forEach(s => {
+        if (s.status === 'VOID' || s.jenis !== 'Keluar') return;
+        const p = getPeriodeMT(s.tanggal);
+        if (!map[p]) map[p] = { periode: p, penjualan: 0, kulakanHPP: 0, feePoktan: 0, biayaOps: 0, labaBersih: 0, sakUrea: 0, sakPhonska: 0, sakOrganik: 0 };
+        const jual = Number(s.snapJual) || 0;
+        const beli = Number(s.snapBeli) || 0;
+        const poktan = Number(s.snapPoktan) || 0;
+        const ops = Number(s.snapOps) || 0;
+        map[p].penjualan += jual;
+        map[p].kulakanHPP += beli;
+        map[p].feePoktan += poktan;
+        map[p].biayaOps += ops;
+        map[p].labaBersih += (jual - beli - poktan - ops);
+        map[p].sakUrea += Number(s.urea) || 0;
+        map[p].sakPhonska += Number(s.phonska) || 0;
+        map[p].sakOrganik += Number(s.organik) || 0;
+      });
+      return Object.values(map);
+    }
+
+    function calculateAll() {
+      const saldo = { 'Kas Pupuk': 0, 'Kas Modal': 0, 'Kas Pengurus': 0, 'Kas Poktan': 0 };
+      (STATE.uang || []).forEach(u => {
+        if (u.status === 'VOID') return;
+        const nom = Number(u.nominal) || 0;
+        if (u.jenis === 'Masuk' && saldo[u.tujuan] !== undefined) saldo[u.tujuan] += nom;
+        else if (u.jenis === 'Keluar' && saldo[u.asal] !== undefined) saldo[u.asal] -= nom;
+        else if (u.jenis === 'Pindah') {
+          if (saldo[u.asal] !== undefined) saldo[u.asal] -= nom;
+          if (saldo[u.tujuan] !== undefined) saldo[u.tujuan] += nom;
+        }
+      });
+
+      const stok = { urea: 0, phonska: 0, organik: 0 };
+      let belumBagi = { jual: 0, beli: 0, poktan: 0, ops: 0, laba: 0, count: 0 };
+      let targetSetoran = 0;
+
+      (STATE.stok || []).forEach(s => {
+        if (s.status === 'VOID') return;
+        const u = Number(s.urea) || 0, p = Number(s.phonska) || 0, o = Number(s.organik) || 0;
+        if (s.jenis === 'Masuk') { stok.urea += u; stok.phonska += p; stok.organik += o; }
+        else if (s.jenis === 'Keluar') {
+          stok.urea -= u; stok.phonska -= p; stok.organik -= o;
+          const jual = Number(s.snapJual) || 0;
+          const beli = Number(s.snapBeli) || 0;
+          const poktan = Number(s.snapPoktan) || 0;
+          const ops = Number(s.snapOps) || 0;
+          targetSetoran += jual;
+          if (!s.bagi) {
+            belumBagi.jual += jual;
+            belumBagi.beli += beli;
+            belumBagi.poktan += poktan;
+            belumBagi.ops += ops;
+            belumBagi.laba += (jual - beli - poktan - ops);
+            belumBagi.count++;
+          }
+        }
+      });
+
+      let titipKuli = 0;
+      (STATE.stok || []).forEach(s => {
+        if (s.status === 'VOID' || s.jenis !== 'Keluar') return;
+        if (s.metode === 'Titip') titipKuli += Number(s.snapJual) || 0;
+      });
+
+      let piutang = 0;
+      const piutangMap = {};
+      (STATE.bon || []).forEach(b => {
+        if (b.status === 'VOID') return;
+        const nama = (b.nama || 'Anggota').trim();
+        const nom = Number(b.nominal) || 0;
+        if (b.jenis === 'Hutang') {
+          piutang += nom;
+          piutangMap[nama] = (piutangMap[nama] || 0) + nom;
+        } else if (b.jenis === 'Bayar') {
+          piutang -= nom;
+          piutangMap[nama] = (piutangMap[nama] || 0) - nom;
+        }
+      });
+
+      const kasOperasional = saldo['Kas Pupuk'] + saldo['Kas Pengurus'] + saldo['Kas Poktan'];
+      const totalKasFisik = kasOperasional + saldo['Kas Modal'];
+      return { saldo, kasOperasional, totalKasFisik, stok, piutang, piutangMap, titipKuli, belumBagi, targetSetoran, labaMT: hitungLabaPerMT() };
+    }
+
+    function refreshAll() {
+      const c = calculateAll();
+      $('#heroTotalSaldo').text(hideSaldo ? 'Rp •••••••' : rp(c.kasOperasional));
+      $('#heroCadanganModal').text(hideSaldo ? 'Rp •••••••' : rp(c.saldo['Kas Modal']));
+      $('#heroKasPupuk').text(hideSaldo ? 'Rp •••••••' : rp(c.saldo['Kas Pupuk']));
+      $('#heroLabaPoktan').text(hideSaldo ? 'Rp •••••••' : rp(c.saldo['Kas Pengurus'] + c.saldo['Kas Poktan']));
+      $('#btnToggleSaldo').text(hideSaldo ? 'visibility_off' : 'visibility');
+
+      $('#laciPupuk').text(hideSaldo ? 'Rp •••' : rp(c.saldo['Kas Pupuk']));
+      $('#laciModal').text(hideSaldo ? 'Rp •••' : rp(c.saldo['Kas Modal']));
+      $('#laciPengurus').text(hideSaldo ? 'Rp •••' : rp(c.saldo['Kas Pengurus']));
+      $('#laciPoktan').text(hideSaldo ? 'Rp •••' : rp(c.saldo['Kas Poktan']));
+
+      $('#stokUrea').text(c.stok.urea).toggleClass('low', c.stok.urea <= 5);
+      $('#stokPhonska').text(c.stok.phonska).toggleClass('low', c.stok.phonska <= 5);
+      $('#stokOrganik').text(c.stok.organik).toggleClass('low', c.stok.organik <= 5);
+      $('#sb-bon-badge').toggle(c.piutang > 0);
+      $('#headerDotAlert').toggle(c.belumBagi.count > 0 || c.piutang > 0);
+
+      // Ringkasan Keuangan
+      $('#keuTotalKas').text(rp(c.totalKasFisik));
+      $('#keuLabaBersih').text(rp(c.saldo['Kas Pengurus'] + c.belumBagi.laba));
+      $('#keuPiutang').text(rp(c.piutang));
+
+      // Bagi Hasil Otomatis
+      if (c.belumBagi.count > 0) {
+        $('#bagiHasilContent').html(`
+          <div class="p-2 rounded mb-2" style="background:#ECFDF5; border:1px solid #A7F3D0;">
+            <div class="d-flex justify-content-between mb-1"><span>Transaksi belum dibagi:</span><strong>${c.belumBagi.count} transaksi</strong></div>
+            <div class="d-flex justify-content-between mb-1"><span>Total Penjualan:</span><strong class="tabular-nums">${rp(c.belumBagi.jual)}</strong></div>
+            <div class="d-flex justify-content-between mb-1"><span>Modal Kulakan (tetap di Pupuk):</span><strong class="tabular-nums">${rp(c.belumBagi.beli)}</strong></div>
+            <div class="d-flex justify-content-between mb-1"><span>Hak Poktan → Kas Poktan:</span><strong class="tabular-nums text-success">${rp(c.belumBagi.poktan)}</strong></div>
+            <div class="d-flex justify-content-between"><span>Laba Bersih → Kas Pengurus:</span><strong class="tabular-nums text-success">${rp(c.belumBagi.laba)}</strong></div>
+          </div>
+          <button class="btn btn-sm btn-success w-100 fw-bold" onclick="prosesBagiHasilOtomatis()">Proses Bagi Hasil Sekarang</button>
+        `);
+      } else {
+        $('#bagiHasilContent').html('<div class="text-muted text-center py-2">Semua hasil penjualan sudah dibagi rata.</div>');
+      }
+
+      // Rekap Laba per MT
+      if (c.labaMT.length === 0) {
+        $('#labaMTContent').html('<div class="text-muted text-center py-2">Belum ada data penjualan.</div>');
+      } else {
+        $('#labaMTContent').html(c.labaMT.map(m => `
+          <div class="p-2 mb-2 rounded border bg-light">
+            <div class="d-flex justify-content-between fw-bold text-dark mb-1">
+              <span>${m.periode}</span>
+              <span class="text-success tabular-nums">Laba: ${rp(m.labaBersih)}</span>
+            </div>
+            <div class="text-muted" style="font-size:10.5px;">
+              Jual: ${rp(m.penjualan)} • HPP: ${rp(m.kulakanHPP)} • Poktan: ${rp(m.feePoktan)}<br>
+              Sak: Urea ${m.sakUrea}, Phonska ${m.sakPhonska}, Organik ${m.sakOrganik}
+            </div>
+          </div>
+        `).join(''));
+      }
+
+      // Audit Setoran (sudah memperhitungkan Titip Kuli)
+      const selisih = c.targetSetoran - c.saldo['Kas Pupuk'] - c.piutang - c.titipKuli;
+      $('#auditContent').html(`
+        <div class="d-flex justify-content-between mb-1"><span>Target Penjualan:</span><strong class="tabular-nums">${rp(c.targetSetoran)}</strong></div>
+        <div class="d-flex justify-content-between mb-1"><span>Piutang Anggota:</span><strong class="tabular-nums text-warning">${rp(c.piutang)}</strong></div>
+        <div class="d-flex justify-content-between mb-1"><span>Titip Kuli (Belum Setor):</span><strong class="tabular-nums text-primary">${rp(c.titipKuli)}</strong></div>
+        <div class="d-flex justify-content-between mb-1"><span>Saldo Kas Pupuk:</span><strong class="tabular-nums text-success">${rp(c.saldo['Kas Pupuk'])}</strong></div>
+        <div class="border-top pt-1 mt-1 d-flex justify-content-between fw-bold">
+          <span>Selisih:</span>
+          <span class="tabular-nums ${selisih > 0 ? 'text-danger' : 'text-success'}">${selisih > 0 ? rp(selisih) + ' (Kurang)' : 'Sesuai'}</span>
+        </div>
+      `);
+
+      // Rekap Piutang per Nama Anggota
+      const piutangAktif = Object.entries(c.piutangMap || {}).filter(([, v]) => v > 0);
+      if (piutangAktif.length === 0) {
+        $('#rekapPiutangContent').html('<div class="text-muted text-center py-2">Tidak ada piutang aktif.</div>');
+      } else {
+        $('#rekapPiutangContent').html(piutangAktif.map(([nama, sisa]) => `
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div>
+              <div class="fw-bold text-dark" style="font-size:12.5px;">${nama}</div>
+              <div class="text-danger fw-bold tabular-nums" style="font-size:11.5px;">Sisa: ${rp(sisa)}</div>
+            </div>
+            <button class="btn btn-sm btn-success py-1 px-2 fw-bold" style="font-size:10.5px;" data-nama="${encodeURIComponent(nama)}" data-sisa="${sisa}" onclick="bukaLunasiBon(decodeURIComponent(this.dataset.nama), Number(this.dataset.sisa))">Lunasi</button>
+          </div>
+        `).join(''));
+      }
+
+      // Pengaturan form
+      const cfg = STATE.config;
+      $('#cfgJualUrea').val(cfg.jualUrea); $('#cfgBeliUrea').val(cfg.beliUrea);
+      $('#cfgJualPhonska').val(cfg.jualPhonska); $('#cfgBeliPhonska').val(cfg.beliPhonska);
+      $('#cfgJualOrganik').val(cfg.jualOrganik); $('#cfgBeliOrganik').val(cfg.beliOrganik);
+      $('#cfgFeePoktan').val(cfg.feePoktan); $('#cfgBiayaOps').val(cfg.biayaOps);
+
+      renderBerandaRecent();
+      renderRiwayat();
+    }
+
+    function renderTxRowHTML(tx) {
+      const iconClass = tx.tipe === 'in' ? 'tx-icon-in' : tx.tipe === 'out' ? 'tx-icon-out' : 'tx-icon-move';
+      const iconName = tx.tipe === 'in' ? 'trending_up' : tx.tipe === 'out' ? 'trending_down' : 'sync_alt';
+      return `
+        <div class="transaction-item">
+          <div class="tx-icon-box ${iconClass}"><span class="material-symbols-rounded">${iconName}</span></div>
+          <div class="tx-details">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div class="tx-title text-truncate">${tx.judul}</div>
+              <div class="fw-bold tabular-nums ${tx.tipe === 'out' ? 'text-danger' : 'text-success'}" style="font-size:12px; white-space:nowrap;">${tx.nominal > 0 ? rp(tx.nominal) : '-'}</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center gap-2 mt-1">
+              <div class="tx-meta d-flex flex-wrap align-items-center gap-1 min-w-0 m-0">
+                <span>${tx.tanggal}</span>
+                <span class="badge bg-light text-dark border" style="font-size:9px;">${tx.badge}</span>
+                <span class="text-truncate" style="max-width:115px;">${tx.ket || ''}</span>
+              </div>
+              <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                <button class="tx-action-btn text-success" title="Kirim WhatsApp" onclick="kirimWATx('${tx.cat}','${tx.id}')">
+                  <span class="material-symbols-rounded" style="font-size:15px;">chat</span>
+                </button>
+                <button class="tx-action-btn text-dark" title="Cetak Struk 58mm" onclick="cetakStruk58('${tx.cat}','${tx.id}')">
+                  <span class="material-symbols-rounded" style="font-size:15px;">print</span>
+                </button>
+                <button class="tx-action-btn text-danger" title="Hapus / Batal" onclick="hapusTx('${tx.cat}','${tx.id}')">
+                  <span class="material-symbols-rounded" style="font-size:15px;">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getAllTxList() {
+      const list = [];
+      (STATE.uang || []).forEach(u => {
+        if (u.status === 'VOID') return;
+        list.push({
+          id: u.id, cat: 'uang', tanggal: u.tanggal, laci: u.tujuan || u.asal,
+          tipe: u.jenis === 'Masuk' ? 'in' : u.jenis === 'Keluar' ? 'out' : 'move',
+          judul: u.jenis === 'Pindah' ? `${u.asal} → ${u.tujuan}` : `${u.jenis} ${u.tujuan || u.asal}`,
+          badge: u.jenis, nominal: Number(u.nominal) || 0, ket: u.ket
+        });
+      });
+      (STATE.stok || []).forEach(s => {
+        if (s.status === 'VOID') return;
+        const det = [];
+        if (s.urea > 0) det.push(`${s.urea} Urea`);
+        if (s.phonska > 0) det.push(`${s.phonska} Phonska`);
+        if (s.organik > 0) det.push(`${s.organik} Organik`);
+        list.push({
+          id: s.id, cat: 'stok', tanggal: s.tanggal, laci: 'Kas Pupuk',
+          tipe: s.jenis === 'Masuk' ? 'move' : 'in',
+          judul: s.jenis === 'Masuk' ? 'Pengadaan Stok' : 'Penjualan Pupuk',
+          badge: s.metode || s.jenis, nominal: Number(s.snapJual) || 0, ket: det.join(', ') + (s.ket ? ' • ' + s.ket : '')
+        });
+      });
+      (STATE.bon || []).forEach(b => {
+        if (b.status === 'VOID') return;
+        list.push({
+          id: b.id, cat: 'bon', tanggal: b.tanggal, laci: 'Kas Pupuk',
+          tipe: b.jenis === 'Hutang' ? 'out' : 'in',
+          judul: `${b.jenis} Bon: ${b.nama}`, badge: b.jenis, nominal: Number(b.nominal) || 0, ket: b.ket
+        });
+      });
+      return list.sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+    }
+
+    function renderBerandaRecent() {
+      const list = getAllTxList().slice(0, 4);
+      $('#berandaRecentList').html(list.length ? list.map(renderTxRowHTML).join('') : '<div class="text-muted text-center py-3 small">Belum ada transaksi.</div>');
+    }
+
+    function setFilterRiwayat(f) {
+      currentFilterRiwayat = f;
+      $('.filter-tab-btn').removeClass('btn-success').addClass('btn-outline-secondary');
+      $(`.filter-tab-btn[data-filter="${f}"]`).removeClass('btn-outline-secondary').addClass('btn-success');
+      renderRiwayat();
+    }
+
+    function getFilteredRiwayatList() {
+      const laci = $('#filterLaci').val();
+      const q = ($('#searchRiwayat').val() || '').toLowerCase();
+      const dari = $('#filterTglDari').val();
+      const sampai = $('#filterTglSampai').val();
+      return getAllTxList().filter(tx => {
+        if (currentFilterRiwayat !== 'all' && tx.cat !== currentFilterRiwayat) return false;
+        if (laci !== 'all' && tx.laci !== laci) return false;
+        if (dari && (tx.tanggal || '') < dari) return false;
+        if (sampai && (tx.tanggal || '') > sampai) return false;
+        if (q && !(tx.judul + ' ' + tx.ket).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderRiwayat() {
+      const list = getFilteredRiwayatList();
+      $('#riwayatListContainer').html(list.length ? list.map(renderTxRowHTML).join('') : '<div class="text-muted text-center py-3 small">Tidak ada transaksi cocok.</div>');
+    }
+
+    function cetakLaporanRiwayat() {
+      document.body.classList.remove('print-receipt');
+      window.print();
+    }
+
+    function exportRiwayatCSV() {
+      const list = getFilteredRiwayatList();
+      if (!list.length) return Swal.fire('Kosong', 'Tidak ada data untuk diexport.', 'info');
+      const header = ['Tanggal', 'Kategori', 'Jenis', 'Laci', 'Judul', 'Nominal', 'Keterangan'];
+      const rows = list.map(tx => [
+        tx.tanggal, tx.cat, tx.badge, tx.laci || '', tx.judul, tx.nominal, (tx.ket || '').replace(/[\r\n,]+/g, ' ')
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'riwayat-kios-tani-' + todayStr() + '.csv';
+      a.click();
+    }
+
+    function bukaLunasiBon(nama, sisa) {
+      bukaForm('catatBon');
+      $('#jenisBon').val('Bayar');
+      $('#namaBon').val(nama);
+      $('#nominalBon').val(sisa);
+      $('#ketBon').val('Pelunasan bon ' + nama);
+    }
+
+    function toggleSaldo() { hideSaldo = !hideSaldo; refreshAll(); }
+
+    function switchView(view, el) {
+      currentView = view;
+      $('.app-view').removeClass('active');
+      $('#view-' + view).addClass('active');
+      $('.nav-item').removeClass('active');
+      if (el) $(el).addClass('active');
+      const iconMap = { beranda: 'add', riwayat: 'shopping_bag', keuangan: 'sync_alt', pengaturan: 'save' };
+      $('#fabTengahIcon').text(iconMap[view] || 'add');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function aksiFabTengah() {
+      if (currentView === 'beranda') bukaPilihAksi();
+      else if (currentView === 'riwayat') bukaForm('jual');
+      else if (currentView === 'keuangan') bukaForm('pindahUang');
+      else if (currentView === 'pengaturan') simpanPengaturan();
+    }
+
+    function bukaRiwayatLaci(laci) {
+      switchView('riwayat', $('.nav-item').eq(1));
+      setFilterRiwayat('uang');
+      $('#filterLaci').val(laci);
+      renderRiwayat();
+    }
+
+    function bukaPilihAksi() { new bootstrap.Modal('#modalPilihAksi').show(); }
+
+    function bukaTransferModalKePupuk() {
+      bukaForm('pindahUang');
+      $('#uangAsal').val('Kas Modal');
+      $('#uangTujuan').val('Kas Pupuk');
+      $('#uangKet').val('Transfer modal ke Kas Pupuk');
+    }
+
+    function bukaFormJualPreset(jenis) {
+      bukaForm('jual');
+      $('#jualUrea, #jualPhonska, #jualOrganik').val(0);
+      if (jenis === 'urea') $('#jualUrea').val(1);
+      if (jenis === 'phonska') $('#jualPhonska').val(1);
+      if (jenis === 'organik') $('#jualOrganik').val(1);
+      hitungTotalJual();
+    }
+
+    function bukaForm(tipe) {
+      $('.modal.show').modal('hide');
+      const t = todayStr();
+      if (tipe === 'jual') {
+        $('#tglJual').val(t); hitungTotalJual();
+        new bootstrap.Modal('#modalJualPupuk').show();
+      } else if (tipe === 'beliStok') {
+        $('#tglBeli').val(t);
+        new bootstrap.Modal('#modalBeliStok').show();
+      } else if (tipe === 'catatBon') {
+        $('#tglBon').val(t);
+        new bootstrap.Modal('#modalBon').show();
+      } else {
+        $('#tglUang').val(t);
+        if (tipe === 'uangMasuk') {
+          $('#modalUangTitle').text('Kas Masuk'); $('#uangJenis').val('Masuk');
+          $('#wrapAsal').hide(); $('#wrapTujuan').show();
+        } else if (tipe === 'uangKeluar') {
+          $('#modalUangTitle').text('Kas Keluar'); $('#uangJenis').val('Keluar');
+          $('#wrapAsal').show(); $('#wrapTujuan').hide();
+        } else {
+          $('#modalUangTitle').text('Mutasi Antar Laci Kas'); $('#uangJenis').val('Pindah');
+          $('#wrapAsal').show(); $('#wrapTujuan').show();
+        }
+        new bootstrap.Modal('#modalUang').show();
+      }
+    }
+
+    function hitungTotalJual() {
+      const cfg = STATE.config;
+      const tot = (Number($('#jualUrea').val()) || 0) * cfg.jualUrea +
+                  (Number($('#jualPhonska').val()) || 0) * cfg.jualPhonska +
+                  (Number($('#jualOrganik').val()) || 0) * cfg.jualOrganik;
+      $('#previewTotalJual').text(rp(tot));
+      return tot;
+    }
+
+    function submitJual() {
+      const u = Number($('#jualUrea').val()) || 0;
+      const p = Number($('#jualPhonska').val()) || 0;
+      const o = Number($('#jualOrganik').val()) || 0;
+      if (u + p + o <= 0) return Swal.fire('Perhatian', 'Isi minimal 1 sak pupuk.', 'warning');
+      const c = calculateAll();
+      if (u > c.stok.urea || p > c.stok.phonska || o > c.stok.organik) {
+        return Swal.fire('Stok Kurang', 'Jumlah melebihi sisa stok gudang.', 'error');
+      }
+      const cfg = STATE.config;
+      const totJual = hitungTotalJual();
+      const totBeli = u * cfg.beliUrea + p * cfg.beliPhonska + o * cfg.beliOrganik;
+      const totPoktan = (u + p + o) * cfg.feePoktan;
+      const totOps = (u + p + o) * cfg.biayaOps;
+      const tgl = $('#tglJual').val() || todayStr();
+      const metode = $('#metodeJual').val();
+      const refId = genId('JUAL');
+      const ket = $('#ketJual').val() || `Penjualan ${metode}`;
+
+      STATE.stok.push({ id: genId('S'), tanggal: tgl, jenis: 'Keluar', urea: u, phonska: p, organik: o, ket, metode, snapJual: totJual, snapBeli: totBeli, snapPoktan: totPoktan, snapOps: totOps, refId, bagi: false, status: 'AKTIF' });
+      if (metode === 'Tunai') {
+        STATE.uang.push({ id: genId('U'), tanggal: tgl, jenis: 'Masuk', asal: '', tujuan: 'Kas Pupuk', nominal: totJual, ket: 'Tunai: ' + ket, refId, status: 'AKTIF' });
+      } else if (metode === 'Bon') {
+        STATE.bon.push({ id: genId('B'), tanggal: tgl, jenis: 'Hutang', nama: $('#namaBonJual').val() || 'Anggota', nominal: totJual, ket, refId, status: 'AKTIF' });
+      }
+      saveDB(); refreshAll();
+      bootstrap.Modal.getInstance('#modalJualPupuk').hide();
+      Swal.fire('Berhasil', `Penjualan ${rp(totJual)} tersimpan.`, 'success');
+    }
+
+    function submitBeliStok() {
+      const u = Number($('#beliUrea').val()) || 0;
+      const p = Number($('#beliPhonska').val()) || 0;
+      const o = Number($('#beliOrganik').val()) || 0;
+      if (u + p + o <= 0) return Swal.fire('Perhatian', 'Isi minimal 1 sak pupuk.', 'warning');
+      const cfg = STATE.config;
+      const totBeli = u * cfg.beliUrea + p * cfg.beliPhonska + o * cfg.beliOrganik;
+      const tgl = $('#tglBeli').val() || todayStr();
+      const asal = $('#asalBeli').val();
+      const ket = $('#ketBeli').val() || 'Pengadaan Stok Pupuk';
+      const refId = genId('BELI');
+      STATE.stok.push({ id: genId('S'), tanggal: tgl, jenis: 'Masuk', urea: u, phonska: p, organik: o, ket, metode: '', snapJual: 0, snapBeli: totBeli, snapPoktan: 0, snapOps: 0, refId, bagi: true, status: 'AKTIF' });
+      STATE.uang.push({ id: genId('U'), tanggal: tgl, jenis: 'Keluar', asal, tujuan: '', nominal: totBeli, ket, refId, status: 'AKTIF' });
+      saveDB(); refreshAll();
+      bootstrap.Modal.getInstance('#modalBeliStok').hide();
+      Swal.fire('Berhasil', `Pengadaan stok (${rp(totBeli)}) tersimpan.`, 'success');
+    }
+
+    function submitUang() {
+      const nom = Number($('#uangNominal').val()) || 0;
+      if (nom <= 0) return Swal.fire('Perhatian', 'Masukkan nominal yang valid.', 'warning');
+      const jenis = $('#uangJenis').val();
+      STATE.uang.push({
+        id: genId('U'), tanggal: $('#tglUang').val() || todayStr(), jenis,
+        asal: jenis === 'Masuk' ? '' : $('#uangAsal').val(),
+        tujuan: jenis === 'Keluar' ? '' : $('#uangTujuan').val(),
+        nominal: nom, ket: $('#uangKet').val(), refId: '', status: 'AKTIF'
+      });
+      saveDB(); refreshAll();
+      bootstrap.Modal.getInstance('#modalUang').hide();
+      Swal.fire('Berhasil', 'Transaksi kas tersimpan.', 'success');
+    }
+
+    function submitBon() {
+      const nom = Number($('#nominalBon').val()) || 0;
+      if (nom <= 0) return Swal.fire('Perhatian', 'Masukkan nominal yang valid.', 'warning');
+      const jenis = $('#jenisBon').val();
+      const nama = $('#namaBon').val() || 'Anggota';
+      const tgl = $('#tglBon').val() || todayStr();
+      const ket = $('#ketBon').val();
+      const refId = genId('BON');
+      STATE.bon.push({ id: genId('B'), tanggal: tgl, jenis, nama, nominal: nom, ket, refId, status: 'AKTIF' });
+      if (jenis === 'Bayar') {
+        STATE.uang.push({ id: genId('U'), tanggal: tgl, jenis: 'Masuk', asal: '', tujuan: 'Kas Pupuk', nominal: nom, ket: `Cicilan Bon ${nama}`, refId, status: 'AKTIF' });
+      }
+      saveDB(); refreshAll();
+      bootstrap.Modal.getInstance('#modalBon').hide();
+      Swal.fire('Berhasil', 'Catatan piutang tersimpan.', 'success');
+    }
+
+    function prosesBagiHasilOtomatis() {
+      const c = calculateAll();
+      if (c.belumBagi.count === 0) return;
+      const tgl = todayStr();
+      if (c.belumBagi.poktan > 0) {
+        STATE.uang.push({ id: genId('U'), tanggal: tgl, jenis: 'Pindah', asal: 'Kas Pupuk', tujuan: 'Kas Poktan', nominal: c.belumBagi.poktan, ket: 'Bagi Hasil Fee Poktan', refId: '', status: 'AKTIF' });
+      }
+      if (c.belumBagi.laba > 0) {
+        STATE.uang.push({ id: genId('U'), tanggal: tgl, jenis: 'Pindah', asal: 'Kas Pupuk', tujuan: 'Kas Pengurus', nominal: c.belumBagi.laba, ket: 'Bagi Hasil Laba Bersih Pengurus', refId: '', status: 'AKTIF' });
+      }
+      STATE.stok.forEach(s => { if (s.jenis === 'Keluar' && !s.bagi) s.bagi = true; });
+      saveDB(); refreshAll();
+      Swal.fire('Berhasil', 'Bagi hasil otomatis telah dipindahkan ke Kas Poktan dan Kas Pengurus.', 'success');
+    }
+
+    function simpanPengaturan() {
+      STATE.config = {
+        jualUrea: Number($('#cfgJualUrea').val()) || 0,
+        beliUrea: Number($('#cfgBeliUrea').val()) || 0,
+        jualPhonska: Number($('#cfgJualPhonska').val()) || 0,
+        beliPhonska: Number($('#cfgBeliPhonska').val()) || 0,
+        jualOrganik: Number($('#cfgJualOrganik').val()) || 0,
+        beliOrganik: Number($('#cfgBeliOrganik').val()) || 0,
+        feePoktan: Number($('#cfgFeePoktan').val()) || 0,
+        biayaOps: Number($('#cfgBiayaOps').val()) || 0
+      };
+      const url = ($('#gasUrlInput').val() || '').trim();
+      localStorage.setItem(GAS_KEY, url);
+      updateGasBadge(!!url);
+      saveDB(); refreshAll();
+      Swal.fire('Tersimpan', 'Pengaturan berhasil diperbarui.', 'success');
+    }
+
+    async function pushKeSheets() {
+      const url = ($('#gasUrlInput').val() || '').trim();
+      if (!url) return Swal.fire('URL Kosong', 'Tempel URL Web App Google Apps Script terlebih dahulu.', 'warning');
+      localStorage.setItem(GAS_KEY, url);
+      updateGasBadge(true);
+      Swal.fire({ title: 'Mengirim ke Sheets...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const payload = { action: 'push', data: { ...STATE, labaMT: hitungLabaPerMT() } };
+        const res = await fetch(url, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.status === 'ok') Swal.fire('Sukses', 'Data & Rekap Laba MT berhasil disimpan ke Google Sheets!', 'success');
+        else Swal.fire('Gagal', json.message || 'Terjadi kesalahan.', 'error');
+      } catch (err) {
+        Swal.fire('Gagal Koneksi', err.message, 'error');
+      }
+    }
+
+    async function pullDariSheets() {
+      const url = ($('#gasUrlInput').val() || '').trim();
+      if (!url) return Swal.fire('URL Kosong', 'Tempel URL Web App Google Apps Script terlebih dahulu.', 'warning');
+      localStorage.setItem(GAS_KEY, url);
+      updateGasBadge(true);
+      Swal.fire({ title: 'Menarik data dari Sheets...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await fetch(url + '?action=pull');
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          STATE = {
+            config: Object.keys(json.data.config || {}).length ? json.data.config : STATE.config,
+            uang: json.data.uang || [],
+            stok: json.data.stok || [],
+            bon: json.data.bon || [],
+            rekap: json.data.rekap || []
+          };
+          saveDB(); refreshAll();
+          Swal.fire('Sukses', 'Data terbaru berhasil ditarik dari Google Sheets!', 'success');
+        } else {
+          Swal.fire('Gagal', json.message || 'Format data tidak sesuai.', 'error');
+        }
+      } catch (err) {
+        Swal.fire('Gagal Koneksi', err.message, 'error');
+      }
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup-kios-tani-' + todayStr() + '.json';
+      a.click();
+    }
+
+    function resetDataDemo() {
+      Swal.fire({
+        title: 'Reset Data Demo?',
+        text: 'Semua data lokal akan dikembalikan ke data awal.',
+        icon: 'warning', showCancelButton: true, confirmButtonText: 'Ya, Reset'
+      }).then(r => {
+        if (r.isConfirmed) { STATE = getDataAwal(); saveDB(); refreshAll(); Swal.fire('Selesai', 'Data direset.', 'success'); }
+      });
+    }
+
+
+    function findTxByCatId(cat, id) {
+      return getAllTxList().find(t => t.cat === cat && t.id === id);
+    }
+
+    function kirimWATx(cat, id) {
+      const tx = findTxByCatId(cat, id);
+      if (!tx) return;
+      const teks = `*Kios Tani Rukun Jaya*%0ATanggal: ${tx.tanggal}%0ATransaksi: ${tx.judul}%0ANominal: ${rp(tx.nominal)}%0AKet: ${tx.ket || '-'}`;
+      window.open('https://wa.me/?text=' + teks, '_blank');
+    }
+
+    function cetakStruk58(cat, id) {
+      const tx = findTxByCatId(cat, id);
+      if (!tx) return;
+      let detailHTML = `<div style="font-size:10px;">${tx.ket || ''}</div>`;
+      if (cat === 'stok') {
+        const s = (STATE.stok || []).find(item => item.id === id);
+        if (s && s.jenis === 'Keluar') {
+          const cfg = STATE.config;
+          const lines = [];
+          if (s.urea > 0) lines.push(`<div class="rc-row"><span>Urea ${s.urea}x</span><span>${rp(s.urea * cfg.jualUrea)}</span></div>`);
+          if (s.phonska > 0) lines.push(`<div class="rc-row"><span>Phonska ${s.phonska}x</span><span>${rp(s.phonska * cfg.jualPhonska)}</span></div>`);
+          if (s.organik > 0) lines.push(`<div class="rc-row"><span>Organik ${s.organik}x</span><span>${rp(s.organik * cfg.jualOrganik)}</span></div>`);
+          if (lines.length) detailHTML = lines.join('');
+        }
+      }
+      const area = document.getElementById('print-area-58');
+      area.innerHTML = `
+        <div class="rc-center">
+          <strong>KIOS TANI RUKUN JAYA</strong><br>
+          Desa Dolopo, Kab. Madiun
+        </div>
+        <div class="rc-line"></div>
+        <div class="rc-row"><span>Tanggal</span><span>${tx.tanggal}</span></div>
+        <div class="rc-row"><span>Jenis</span><span>${tx.badge}</span></div>
+        <div class="rc-row"><span>Laci</span><span>${tx.laci || '-'}</span></div>
+        <div class="rc-line"></div>
+        <div><strong>${tx.judul}</strong></div>
+        ${detailHTML}
+        <div class="rc-row" style="font-weight:bold;margin-top:6px;">
+          <span>TOTAL</span><span>${tx.nominal > 0 ? rp(tx.nominal) : '-'}</span>
+        </div>
+        <div class="rc-line"></div>
+        <div class="rc-center">Terima Kasih</div>
+      `;
+      document.body.classList.add('print-receipt');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-receipt'), 500);
+    }
+
+    function hapusTx(cat, id) {
+      Swal.fire({
+        title: 'Hapus / Batalkan Transaksi?',
+        text: 'Saldo kas dan stok terkait akan ikut disesuaikan kembali.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#DC2626',
+        confirmButtonText: 'Ya, Batalkan',
+        cancelButtonText: 'Batal'
+      }).then(res => {
+        if (!res.isConfirmed) return;
+        let refId = '';
+        if (cat === 'uang') {
+          const item = (STATE.uang || []).find(u => u.id === id);
+          if (item) { item.status = 'VOID'; refId = item.refId; }
+        } else if (cat === 'stok') {
+          const item = (STATE.stok || []).find(s => s.id === id);
+          if (item) { item.status = 'VOID'; refId = item.refId; }
+        } else if (cat === 'bon') {
+          const item = (STATE.bon || []).find(b => b.id === id);
+          if (item) { item.status = 'VOID'; refId = item.refId; }
+        }
+        if (refId) {
+          (STATE.uang || []).forEach(u => { if (u.refId === refId) u.status = 'VOID'; });
+          (STATE.stok || []).forEach(s => { if (s.refId === refId) s.status = 'VOID'; });
+          (STATE.bon || []).forEach(b => { if (b.refId === refId) b.status = 'VOID'; });
+        }
+        saveDB();
+        refreshAll();
+        Swal.fire('Dibatalkan', 'Transaksi telah dihapus dan saldo disesuaikan.', 'success');
+      });
+    }
+
+    function tampilkanStatusPrinter() {
+      Swal.fire('Printer Siap', 'Gunakan tombol Cetak di halaman Riwayat untuk mencetak lewat printer Bluetooth/browser.', 'info');
+    }
+
+    $(document).ready(loadDB);
+  </script>
+</body>
+</html>

@@ -299,6 +299,28 @@
       background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px;
       font-size: 12px; font-weight: 600; z-index: 200; display: none;
     }
+
+    @media (min-width: 521px) {
+      html {
+        background: #E5EAE7;
+      }
+      body {
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100vh;
+        background: var(--bg);
+        box-shadow: 0 0 28px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+      .bottom-nav {
+        max-width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .fab-jual {
+        right: calc(50% - 224px);
+      }
+    }
   </style>
 </head>
 <body>

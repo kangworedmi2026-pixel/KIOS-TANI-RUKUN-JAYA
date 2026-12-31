@@ -69,15 +69,32 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      gap: 10px;
     }
-    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
-    .brand-sub { font-size: 11.5px; color: var(--gold-200); margin-top: 2px; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--gold-200); margin-top: 2px; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 12px;
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.18);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
+      cursor: pointer; flex-shrink: 0;
     }
     .saldo-card {
       background: rgba(255,255,255,0.1);
@@ -87,11 +104,12 @@
       backdrop-filter: blur(8px);
     }
     .saldo-label { font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 500; }
-    .saldo-value { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 4px 0 8px 0; }
+    .saldo-value { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; margin: 4px 0 8px 0; }
     .saldo-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--gold-200);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.5px; color: var(--gold-200);
       padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14);
+      flex-wrap: wrap;
     }
     .btn-mini-gold {
       background: var(--gold-500); color: #1f2937;
@@ -126,7 +144,9 @@
       flex-direction: column;
       gap: 4px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      cursor: pointer;
     }
+    .sb-laci-box:active { transform: scale(0.98); }
     .sb-laci-head { display: flex; justify-content: space-between; align-items: center; }
     .sb-laci-name { font-size: 11.5px; font-weight: 700; color: #374151; }
     .sb-laci-sub { font-size: 10px; color: var(--muted); }
@@ -180,6 +200,33 @@
     }
     .menu-lbl { font-size: 10.5px; font-weight: 600; color: #374151; line-height: 1.2; }
 
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--emerald-900);
+      color: #fff;
+      border-color: var(--emerald-900);
+    }
+
     /* Transaction Card */
     .card {
       background: var(--card);
@@ -195,12 +242,12 @@
       padding: 11px 12px;
       margin-bottom: 8px;
     }
-    .tx-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tx-title { font-size: 13px; font-weight: 700; color: #111827; }
+    .tx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tx-title { font-size: 13px; font-weight: 700; color: #111827; line-height: 1.3; }
     .tx-amount { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
     .tx-meta {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 6px; font-size: 11px; color: var(--muted);
+      margin-top: 7px; font-size: 11px; color: var(--muted);
     }
     .tx-meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
     .badge {
@@ -209,13 +256,14 @@
     }
     .badge.out { background: #FEF2F2; color: var(--danger); }
     .badge.mutasi { background: #EFF6FF; color: var(--info); }
-    .tx-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .tx-actions { display: flex; gap: 5px; flex-shrink: 0; }
     .tx-btn {
       width: 28px; height: 28px; border-radius: 8px;
       border: 1px solid var(--border); background: #F9FAFB;
       color: #374151; display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
+    .tx-btn.danger { color: var(--danger); border-color: #FECACA; background: #FEF2F2; }
     .tx-btn .material-symbols-rounded { font-size: 16px; }
 
     /* Pages */
@@ -265,7 +313,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 520px; background: #fff;
+      width: 100%; max-width: 480px; background: #fff;
       border-top-left-radius: 22px; border-top-right-radius: 22px;
       padding: 18px 16px 24px 16px; max-height: 90vh; overflow-y: auto;
     }
@@ -300,10 +348,30 @@
       font-size: 12px; font-weight: 600; z-index: 200; display: none;
     }
 
-    @media (min-width: 521px) {
-      html {
-        background: #E5EAE7;
+    /* Thermal 58mm Receipt Area */
+    #print-area { display: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        display: block !important;
+        position: fixed;
+        top: 0; left: 0;
+        width: 58mm;
+        padding: 4mm;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: #000;
+        background: #fff;
       }
+      .rc-center { text-align: center; }
+      .rc-line { border-top: 1px dashed #000; margin: 6px 0; }
+      .rc-row { display: flex; justify-content: space-between; margin: 2px 0; }
+    }
+
+    /* Desktop Phone Frame */
+    @media (min-width: 521px) {
+      html { background: #E5EAE7; }
       body {
         max-width: 480px;
         margin: 0 auto;
@@ -325,14 +393,18 @@
 </head>
 <body>
   <div id="toast" class="toast"></div>
+  <div id="print-area"></div>
 
   <!-- PAGE: BERANDA -->
   <div id="page-beranda" class="page active">
     <div class="hero-bg">
       <div class="topbar">
-        <div>
-          <div class="brand-title">Kios Tani Rukun Jaya</div>
-          <div class="brand-sub">Kelompok Tani • Desa Dolopo</div>
+        <div class="brand-wrap">
+          <img src="./logo.png" alt="Logo Rukun Jaya" class="brand-logo" />
+          <div>
+            <div class="brand-title">Kios Tani Rukun Jaya</div>
+            <div class="brand-sub">Kelompok Tani • Desa Dolopo</div>
+          </div>
         </div>
         <button class="icon-btn" onclick="openModal('modal-sync')" title="Sinkronisasi">
           <span class="material-symbols-rounded">cloud_sync</span>
@@ -349,28 +421,28 @@
     </div>
 
     <div class="sb-laci-grid">
-      <div class="sb-laci-box">
+      <div class="sb-laci-box" onclick="jumpFilterLaci('Kas Pupuk')">
         <div class="sb-laci-head">
           <span class="sb-laci-name">Kas Pupuk</span>
           <span class="sb-laci-sub">Putaran</span>
         </div>
         <div id="ui-laci-pupuk" class="sb-laci-val tabular">Rp 0</div>
       </div>
-      <div class="sb-laci-box">
+      <div class="sb-laci-box" onclick="jumpFilterLaci('Kas Modal')">
         <div class="sb-laci-head">
           <span class="sb-laci-name">Kas Modal</span>
           <span class="sb-laci-sub">Cadangan</span>
         </div>
         <div id="ui-laci-modal" class="sb-laci-val tabular" style="color:var(--gold-600)">Rp 0</div>
       </div>
-      <div class="sb-laci-box">
+      <div class="sb-laci-box" onclick="jumpFilterLaci('Kas Pengurus')">
         <div class="sb-laci-head">
           <span class="sb-laci-name">Kas Pengurus</span>
           <span class="sb-laci-sub">Laba Bersih</span>
         </div>
         <div id="ui-laci-pengurus" class="sb-laci-val tabular">Rp 0</div>
       </div>
-      <div class="sb-laci-box">
+      <div class="sb-laci-box" onclick="jumpFilterLaci('Kas Poktan')">
         <div class="sb-laci-head">
           <span class="sb-laci-name">Kas Poktan</span>
           <span class="sb-laci-sub">Fee Poktan</span>
@@ -440,7 +512,7 @@
 
       <div class="section-title">
         <span>Transaksi Terbaru</span>
-        <span class="section-link" onclick="switchPage('riwayat')">Lihat Semua</span>
+        <span class="section-link" onclick="jumpFilterLaci('SEMUA')">Lihat Semua</span>
       </div>
       <div id="ui-recent-tx"></div>
     </div>
@@ -449,10 +521,22 @@
   <!-- PAGE: RIWAYAT -->
   <div id="page-riwayat" class="page">
     <div class="hero-bg" style="padding-bottom:18px">
-      <div class="brand-title">Riwayat Transaksi</div>
-      <div class="brand-sub">Kas masuk, keluar, mutasi & penjualan pupuk</div>
+      <div class="brand-wrap">
+        <img src="./logo.png" alt="Logo Rukun Jaya" class="brand-logo" />
+        <div>
+          <div class="brand-title">Riwayat Transaksi</div>
+          <div class="brand-sub">Filter per laci, cetak struk 58mm & WhatsApp</div>
+        </div>
+      </div>
     </div>
     <div class="container">
+      <div class="filter-row" id="ui-filter-laci">
+        <button class="chip active" data-laci="SEMUA" onclick="setFilterLaci('SEMUA')">Semua Laci</button>
+        <button class="chip" data-laci="Kas Pupuk" onclick="setFilterLaci('Kas Pupuk')">Kas Pupuk</button>
+        <button class="chip" data-laci="Kas Modal" onclick="setFilterLaci('Kas Modal')">Kas Modal</button>
+        <button class="chip" data-laci="Kas Pengurus" onclick="setFilterLaci('Kas Pengurus')">Kas Pengurus</button>
+        <button class="chip" data-laci="Kas Poktan" onclick="setFilterLaci('Kas Poktan')">Kas Poktan</button>
+      </div>
       <div id="ui-all-tx"></div>
     </div>
   </div>
@@ -460,8 +544,13 @@
   <!-- PAGE: KEUANGAN -->
   <div id="page-keuangan" class="page">
     <div class="hero-bg" style="padding-bottom:18px">
-      <div class="brand-title">Keuangan & Bagi Hasil</div>
-      <div class="brand-sub">Distribusi otomatis & Rekap Laba per Musim Tanam</div>
+      <div class="brand-wrap">
+        <img src="./logo.png" alt="Logo Rukun Jaya" class="brand-logo" />
+        <div>
+          <div class="brand-title">Keuangan & Bagi Hasil</div>
+          <div class="brand-sub">Distribusi otomatis & Rekap Laba per Musim Tanam</div>
+        </div>
+      </div>
     </div>
     <div class="container">
       <div class="card">
@@ -510,8 +599,13 @@
   <!-- PAGE: PROFIL -->
   <div id="page-profil" class="page">
     <div class="hero-bg" style="padding-bottom:18px">
-      <div class="brand-title">Profil & Pengaturan</div>
-      <div class="brand-sub">Harga pupuk, printer thermal 58mm & Google Sheets</div>
+      <div class="brand-wrap">
+        <img src="./logo.png" alt="Logo Rukun Jaya" class="brand-logo" />
+        <div>
+          <div class="brand-title">Profil & Pengaturan</div>
+          <div class="brand-sub">Harga pupuk, printer thermal 58mm & Google Sheets</div>
+        </div>
+      </div>
     </div>
     <div class="container">
       <div class="card">
@@ -804,6 +898,7 @@
   <script>
     const KEY = 'kios_tani_rukun_jaya_v1';
     let currentPage = 'beranda';
+    let filterLaci = 'SEMUA';
 
     const defaultState = () => ({
       config: {
@@ -848,6 +943,19 @@
       document.getElementById('page-' + page).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       if (page === 'profil') loadConfigForm();
+    }
+
+    function setFilterLaci(laci) {
+      filterLaci = laci;
+      document.querySelectorAll('#ui-filter-laci .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.laci === laci);
+      });
+      renderAll();
+    }
+
+    function jumpFilterLaci(laci) {
+      switchPage('riwayat');
+      setFilterLaci(laci);
     }
 
     function handleContextPlus() {
@@ -1016,6 +1124,21 @@
       showToast('Pelunasan bon dicatat');
     }
 
+    function hapusTransaksi(id) {
+      if (!confirm('Hapus / batalkan transaksi ini?')) return;
+      const tx = DB.uang.find(u => u.id === id);
+      if (!tx) return;
+      tx.status = 'batal';
+      if (tx.refId) {
+        const st = DB.stok.find(s => s.id === tx.refId);
+        if (st) st.status = 'batal';
+        const bn = DB.bon.find(b => b.refId === tx.refId);
+        if (bn) bn.status = 'batal';
+      }
+      saveDB();
+      showToast('Transaksi dibatalkan');
+    }
+
     function prosesBagiHasil() {
       let laba = 0, poktan = 0;
       DB.stok.forEach(r => {
@@ -1033,9 +1156,34 @@
       showToast('Bagi hasil otomatis selesai');
     }
 
-    function sendWA(tx) {
+    function sendWA(id) {
+      const tx = DB.uang.find(u => u.id === id);
+      if (!tx) return;
       const msg = `*Kios Tani Rukun Jaya*%0A${tx.tanggal}%0A${tx.ket}%0ANominal: ${rp(tx.nominal)}`;
       window.open('https://wa.me/?text=' + msg, '_blank');
+    }
+
+    function printThermal58(id) {
+      const tx = DB.uang.find(u => u.id === id);
+      if (!tx) return;
+      const label = tx.jenis === 'mutasi' ? `${tx.asal} -> ${tx.tujuan}` : (tx.tujuan || tx.asal);
+      const area = document.getElementById('print-area');
+      area.innerHTML = `
+        <div class="rc-center">
+          <strong>KIOS TANI RUKUN JAYA</strong><br/>
+          Desa Dolopo, Madiun
+        </div>
+        <div class="rc-line"></div>
+        <div class="rc-row"><span>Tanggal</span><span>${tx.tanggal}</span></div>
+        <div class="rc-row"><span>Jenis</span><span>${tx.jenis.toUpperCase()}</span></div>
+        <div class="rc-row"><span>Laci</span><span>${label}</span></div>
+        <div class="rc-line"></div>
+        <div>${tx.ket || '-'}</div>
+        <div class="rc-row" style="font-weight:bold;margin-top:4px"><span>TOTAL</span><span>${rp(tx.nominal)}</span></div>
+        <div class="rc-line"></div>
+        <div class="rc-center">Terima Kasih</div>
+      `;
+      window.print();
     }
 
     function renderTxRow(tx) {
@@ -1054,8 +1202,9 @@
               <span class="badge ${cls}">${label}</span>
             </div>
             <div class="tx-actions">
-              <button class="tx-btn" title="WhatsApp" onclick='sendWA(${JSON.stringify(tx)})'><span class="material-symbols-rounded">chat</span></button>
-              <button class="tx-btn" title="Cetak" onclick="window.print()"><span class="material-symbols-rounded">print</span></button>
+              <button class="tx-btn" title="WhatsApp" onclick="sendWA('${tx.id}')"><span class="material-symbols-rounded">chat</span></button>
+              <button class="tx-btn" title="Cetak Struk 58mm" onclick="printThermal58('${tx.id}')"><span class="material-symbols-rounded">print</span></button>
+              <button class="tx-btn danger" title="Hapus / Batal" onclick="hapusTransaksi('${tx.id}')"><span class="material-symbols-rounded">delete</span></button>
             </div>
           </div>
         </div>
@@ -1077,8 +1226,13 @@
       document.getElementById('ui-stok-phonska').textContent = st.phonska;
       document.getElementById('ui-stok-organik').textContent = st.organik;
 
-      document.getElementById('ui-recent-tx').innerHTML = DB.uang.slice(0, 5).map(renderTxRow).join('') || '<div style="font-size:12px;color:#6B7280">Belum ada transaksi.</div>';
-      document.getElementById('ui-all-tx').innerHTML = DB.uang.map(renderTxRow).join('') || '<div style="font-size:12px;color:#6B7280">Belum ada transaksi.</div>';
+      const aktifUang = DB.uang.filter(u => u.status !== 'batal');
+      document.getElementById('ui-recent-tx').innerHTML = aktifUang.slice(0, 5).map(renderTxRow).join('') || '<div style="font-size:12px;color:#6B7280">Belum ada transaksi.</div>';
+
+      const filteredUang = filterLaci === 'SEMUA'
+        ? aktifUang
+        : aktifUang.filter(u => u.asal === filterLaci || u.tujuan === filterLaci);
+      document.getElementById('ui-all-tx').innerHTML = filteredUang.map(renderTxRow).join('') || '<div style="font-size:12px;color:#6B7280">Belum ada transaksi pada laci ini.</div>';
 
       let pLaba = 0, pPok = 0;
       DB.stok.forEach(r => {
@@ -1102,6 +1256,7 @@
 
       const bonMap = {};
       DB.bon.forEach(b => {
+        if (b.status === 'batal') return;
         bonMap[b.nama] = (bonMap[b.nama] || 0) + (b.jenis === 'bon' ? Number(b.nominal) : -Number(b.nominal));
       });
       const bonHTML = Object.entries(bonMap).filter(([,v]) => v > 0).map(([k,v]) => `
